@@ -14,12 +14,16 @@ export function StatCallout({
   let description = block.description ?? "";
 
   if (block.pull_from_global && globals) {
+    // Figure is a brand constant (e.g. "94%") and intentionally not localized
+    // — one canonical value across all locales. The descriptive text IS
+    // locale-sensitive though, so we only fall back to the global description
+    // when the block doesn't carry its own.
     if (block.global_key === "secondary") {
       figure = globals.brand_statistic_secondary_figure;
-      description = globals.brand_statistic_secondary_description;
+      if (!description) description = globals.brand_statistic_secondary_description;
     } else {
       figure = globals.brand_statistic_main_figure;
-      description = globals.brand_statistic_main_description;
+      if (!description) description = globals.brand_statistic_main_description;
     }
   }
 

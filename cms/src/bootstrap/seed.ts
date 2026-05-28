@@ -328,6 +328,7 @@ function composeHomepageBlocks(
       __component: 'blocks.stat-callout',
       pull_from_global: true,
       global_key: 'main',
+      description: c.stat_main_description,
     },
     {
       __component: 'blocks.value-pillars',
@@ -351,6 +352,7 @@ function composeHomepageBlocks(
       __component: 'blocks.stat-callout',
       pull_from_global: true,
       global_key: 'secondary',
+      description: c.stat_secondary_description,
     },
     {
       __component: 'blocks.testimonial-carousel',
