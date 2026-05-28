@@ -51,55 +51,49 @@ export function Hero({ block, locale }: { block: HeroBlock; locale: Locale }) {
         />
       ) : null}
 
-      {/* Gradient scrim — keeps text readable on top of busy video/imagery */}
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/85 via-brand-navy/45 to-brand-navy/10" />
+      {/* Gradient scrim — softens the image so the centered title reads */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/50" />
 
-      <Container size="wide">
-        <div className="relative py-32 md:py-48 lg:py-56 max-w-3xl">
+      {/* Centered uppercase title overlay — matches landmarkworldwide.com's
+          "FREEDOM & PEACE OF MIND" hero treatment */}
+      <div className="relative min-h-[480px] md:min-h-[600px] lg:min-h-[640px] flex items-center justify-center">
+        <div className="text-center px-6 max-w-5xl">
           {block.eyebrow && (
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-brand-gold mb-6 drop-shadow">
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-brand-gold mb-6 drop-shadow-lg">
               {block.eyebrow}
             </p>
           )}
 
-          <GrowthBookHeroHeadline
-            defaultHeadline={block.headline}
-            experimentKey={block.primary_cta?.experiment_key}
-            locale={locale}
-          />
+          <div className="uppercase">
+            <GrowthBookHeroHeadline
+              defaultHeadline={block.headline}
+              experimentKey={block.primary_cta?.experiment_key}
+              locale={locale}
+            />
+          </div>
 
           {block.subheading && (
-            <p className="mt-8 text-lg sm:text-xl text-white/90 max-w-2xl leading-relaxed drop-shadow">
+            <p className="mt-8 text-base sm:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-lg">
               {block.subheading}
             </p>
           )}
-
-          <div className="mt-10 flex flex-wrap gap-4">
-            {block.primary_cta && (
-              <Button
-                href={resolveCta(block.primary_cta.link, locale)}
-                external={block.primary_cta.link.kind === "external"}
-                variant="tertiary"
-                size="lg"
-                experimentKey={block.primary_cta.experiment_key}
-              >
-                {block.primary_cta.link.label}
-              </Button>
-            )}
-            {block.secondary_cta && (
-              <Button
-                href={resolveCta(block.secondary_cta.link, locale)}
-                external={block.secondary_cta.link.kind === "external"}
-                variant="secondary"
-                size="lg"
-                className="!border-white !text-white hover:!bg-white hover:!text-brand-navy"
-              >
-                {block.secondary_cta.link.label}
-              </Button>
-            )}
-          </div>
         </div>
-      </Container>
+
+        {/* CTA pinned bottom-right of the hero, like the real Landmark site */}
+        {block.primary_cta && (
+          <div className="absolute bottom-6 right-6 md:bottom-10 md:right-10">
+            <Button
+              href={resolveCta(block.primary_cta.link, locale)}
+              external={block.primary_cta.link.kind === "external"}
+              variant="tertiary"
+              size="md"
+              experimentKey={block.primary_cta.experiment_key}
+            >
+              {block.primary_cta.link.label}
+            </Button>
+          </div>
+        )}
+      </div>
     </section>
   );
 }
