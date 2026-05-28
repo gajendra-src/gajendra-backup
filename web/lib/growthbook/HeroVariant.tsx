@@ -35,9 +35,17 @@ export function GrowthBookHeroHeadline({
     setMounted(true);
   }, []);
 
+  const sharedHeadlineStyle = {
+    color: '#ffffff',
+    textShadow: '0 2px 16px rgba(0,0,0,0.7), 0 1px 2px rgba(0,0,0,0.6)',
+  } as const;
+
   if (!experimentKey) {
     return (
-      <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-bold leading-[1.05] tracking-tight">
+      <h1
+        style={sharedHeadlineStyle}
+        className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.05] tracking-tight"
+      >
         {defaultHeadline}
       </h1>
     );
@@ -51,7 +59,8 @@ export function GrowthBookHeroHeadline({
     <>
       <h1
         key={variant}
-        className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-bold leading-[1.05] tracking-tight demo-fade"
+        style={sharedHeadlineStyle}
+        className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.05] tracking-tight demo-fade"
       >
         {headline}
       </h1>

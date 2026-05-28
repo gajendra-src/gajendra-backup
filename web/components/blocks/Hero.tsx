@@ -51,15 +51,20 @@ export function Hero({ block, locale }: { block: HeroBlock; locale: Locale }) {
         />
       ) : null}
 
-      {/* Gradient scrim — softens the image so the centered title reads */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/50" />
+      {/* Strong dark scrim — suppresses burned-in text in stock video and
+          gives white headline guaranteed contrast on any image */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/80" />
+      <div className="absolute inset-0 bg-black/25" />
 
       {/* Centered uppercase title overlay — matches landmarkworldwide.com's
           "FREEDOM & PEACE OF MIND" hero treatment */}
       <div className="relative min-h-[480px] md:min-h-[600px] lg:min-h-[640px] flex items-center justify-center">
         <div className="text-center px-6 max-w-5xl">
           {block.eyebrow && (
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-brand-gold mb-6 drop-shadow-lg">
+            <p
+              style={{ textShadow: '0 1px 8px rgba(0,0,0,0.6)' }}
+              className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-brand-gold mb-6"
+            >
               {block.eyebrow}
             </p>
           )}
