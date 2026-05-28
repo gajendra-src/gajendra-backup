@@ -6,37 +6,41 @@
 
 ---
 
+## 🌐 Hosted demo URLs (Railway)
+
+| URL | Purpose | Credentials |
+|---|---|---|
+| **Website:** https://web-production-c1fe3.up.railway.app | The Landmark site, auto-detects locale | — |
+| **Strapi admin:** https://cms-production-040e.up.railway.app/admin | Editorial UI | `visvendra@noitechnologies.com` / `Landmark3966!` |
+| **GrowthBook:** http://localhost:3100 (local only — Docker on your laptop) | A/B experimentation admin | — |
+
+The hosted URLs are publicly accessible — share with Landmark stakeholders during or after the demo.
+
+If you prefer to demo from your laptop instead (e.g. if Railway has a hiccup), the same code runs locally — see "Local fallback" at the bottom.
+
+---
+
 ## Before the demo (do this 10 minutes before)
 
-Open three terminal tabs in `/Users/visvendra/landmark`.
-
-**Tab 1 — Strapi (CMS backend)**
-```bash
-cd cms && npm run develop
-```
-Wait for `Strapi started successfully`. The admin lives at http://localhost:1337/admin.
-
-**Tab 2 — Next.js (website)**
-```bash
-cd web && pnpm dev
-```
-Wait for `Ready in ___ms`. The website lives at http://localhost:3000.
-
-**Tab 3 — GrowthBook (A/B testing)**
-```bash
-docker-compose up -d
-```
-GrowthBook admin is at http://localhost:3100 (this is shown but not actively used in the demo — it's the proof that experimentation is a real, separate, swappable layer).
-
-**Browser setup — open these tabs in order:**
-1. http://localhost:3000 (the website, on `/en`)
-2. http://localhost:1337/admin (Strapi admin login screen)
-3. http://localhost:3100 (GrowthBook landing)
-4. The original Landmark site, e.g. https://www.landmarkworldwide.com (for "before" comparison)
+**Browser setup — open these tabs in this order so you can swipe through them during the demo:**
+1. https://web-production-c1fe3.up.railway.app/en (the hosted website)
+2. https://cms-production-040e.up.railway.app/admin (Strapi admin login screen — log in once now so you don't fumble during the demo)
+3. The original Landmark sites for the "before" comparison:
+   - https://www.landmarkworldwide.com (US — Kentico)
+   - https://www.landmarkworldwide.de (Germany — Sitecore)
+   - https://www.landmarkworldwide.com.br (Brazil — WordPress + Elementor)
 
 **Strapi login credentials (auto-created by bootstrap):**
-- Email: `demo@landmark.local`
-- Password: `Demo12345!`
+- Email: `visvendra@noitechnologies.com`
+- Password: `Landmark3966!`
+
+**Optional local stack (only if you want to also run GrowthBook live for Part 4):**
+```bash
+# In /Users/visvendra/landmark
+docker-compose up -d
+# GrowthBook admin at http://localhost:3100
+```
+The hosted demo doesn't include GrowthBook in production — the variant switcher widget uses sticky cookies for predictable demo flipping. If a Landmark engineer asks "where does the experiment definition live," that's the moment to show the local GrowthBook dashboard at localhost:3100.
 
 ---
 
@@ -117,7 +121,7 @@ Then switch to **Deutschland 🇩🇪** with the A/B panel still showing. Click 
 (If time: navigate to http://localhost:3100 briefly to show that GrowthBook is a real, separate admin running in Docker — but don't dwell.)
 
 ### Part 5 — The editor experience (4 min)
-*Open http://localhost:1337/admin in a new tab. Log in with the demo credentials.*
+*Open https://cms-production-040e.up.railway.app/admin in a new tab. Log in with the demo credentials.*
 
 **Talking points:**
 > "This is what a Landmark editor sees. Let me walk through it the way a regional editor would."
@@ -131,7 +135,7 @@ Click the homepage entry. Top-right, switch the locale dropdown to **Deutsch**.
 In the entry editor, scroll down to **Blocks** (the dynamic zone).
 - "These are the blocks composing the homepage. Editor can add a new Block from the catalogue, drag to reorder, or remove. They can't write freeform HTML. The 16-block library is the universe of what they can do — brand consistency is enforced by the schema, not by hope."
 
-(Optional: edit the German hero headline subtly — change a word — click Save → Publish → refresh the live site at http://localhost:3000/de-DE. Show the change is live.)
+(Optional: edit the German hero headline subtly — change a word — click Save → Publish → refresh the live site at https://web-production-c1fe3.up.railway.app/de-DE. Show the change is live.)
 
 Navigate to **Content Manager → Program → The Landmark Forum**.
 - "Structured program type. Title, slug, summary, description, outcomes, video, lead form config. The same shape across all locales — editors don't recreate the structure per region, they translate the content."
@@ -173,13 +177,29 @@ Expect questions about:
 
 | Symptom | Quick fix |
 |---|---|
-| Page won't load | `pkill -f "next dev"; cd web && pnpm dev` |
-| Strapi admin won't load | `pkill -f "strapi develop"; cd cms && npm run develop` |
+| Hosted page won't load | Switch to local fallback — see below |
 | Variant switcher missing | Hard reload (Cmd+Shift+R) — it's a client component |
 | Wrong locale stuck | Open DevTools → Application → Cookies → delete `LANDMARK_LOCALE` |
-| Image broken | The image URLs come from Strapi; if Strapi is down, all images break. Restart Strapi. |
+| Image broken | Strapi serves images. If they break, redeploy via `cd cms && railway up --detach` |
 | A/B variant not flipping | Open DevTools → Application → Cookies → check `LANDMARK_AB_HERO` |
+| Strapi admin won't log in | Credentials are `visvendra@noitechnologies.com` / `Landmark3966!` (case-sensitive) |
+
+## Local fallback (if Railway hiccups)
+
+The same code runs locally — you have the full stack on your laptop.
+
+```bash
+cd /Users/visvendra/landmark
+# Terminal 1: Strapi
+cd cms && npm run develop          # localhost:1337/admin
+# Terminal 2: Next.js
+cd web && pnpm dev                  # localhost:3000
+# Terminal 3: GrowthBook
+docker-compose up -d                # localhost:3100
+```
+
+Local Strapi admin: `demo@landmark.local` / `Demo12345!`.
 
 ## Closing line
 
-> "What you've just seen is a working prototype, built in a single working day. The production version of this — the consolidated platform replacing all 24 sites — is the same architecture, with more content, more locales, and the migration tooling for the source CMSes. We've proven the stack works. The next step is scoping the full programme."
+> "What you've just seen is a working prototype, deployed on Railway today, built end-to-end in a single working day. The production version — the consolidated platform replacing all 24 sites — is the same architecture, with more content, more locales, and the migration tooling for the source CMSes. The stack is proven. The next step is scoping the full programme."

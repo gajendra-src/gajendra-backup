@@ -1,10 +1,19 @@
 # Landmark Worldwide — Consolidation Demo
 
-Working prototype of the consolidated Landmark Worldwide regional CMS platform: a single Strapi v5 backend serving all locales, with a Next.js 15 frontend, and GrowthBook for live A/B experimentation.
+Working prototype of the consolidated Landmark Worldwide regional CMS platform: a single Strapi v5 backend serving all locales, with a Next.js 16 frontend, and GrowthBook for live A/B experimentation.
 
 This demo replaces what is today 24 separate websites across 5 different CMSes (Kentico, Sitecore, WordPress, WordPress+Elementor, IMWeb) with one composable stack.
 
-## Quick start (for the demo tonight)
+## 🌐 Hosted demo (Railway)
+
+| URL | Purpose | Credentials |
+|---|---|---|
+| https://web-production-c1fe3.up.railway.app | **The website** — auto-detects browser locale | — |
+| https://cms-production-040e.up.railway.app/admin | **Strapi admin** | `visvendra@noitechnologies.com` / `Landmark3966!` |
+
+The site is publicly accessible — share these URLs with Landmark stakeholders.
+
+## Local quick start (development)
 
 See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the full step-by-step.
 
