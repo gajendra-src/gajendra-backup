@@ -38,7 +38,9 @@ export function ProgramGrid({
 
         <div className={`grid grid-cols-1 ${layoutClass} gap-8`}>
           {block.programs?.map((prog) => {
-            const heroUrl = mediaUrl(prog.hero_image);
+            // Prefer the per-locale override when set so visitors see
+            // culturally-appropriate program imagery in their locale.
+            const heroUrl = mediaUrl(prog.hero_image_override) ?? mediaUrl(prog.hero_image);
             return (
               <Link
                 key={prog.id}

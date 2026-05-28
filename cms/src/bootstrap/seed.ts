@@ -171,17 +171,31 @@ async function seedPrograms(
       if (locale === 'en') continue;
       const localeData = prog.i18n[locale];
       if (!localeData) continue;
+
+      const localeData2: Record<string, unknown> = {
+        title: localeData.title,
+        slug: localeData.slug,
+        summary: localeData.summary,
+        description: paragraphToBlocks(localeData.description),
+        outcomes: localeData.outcomes.map(text => ({ text })),
+        duration_text: localeData.duration_text,
+      };
+
+      // Per-locale hero image override. Convention: an upload named
+      // `program-<heroKey>-<locale>` (e.g. program-forum-ja-JP) gets
+      // attached to that locale's variant via the i18n'd
+      // hero_image_override slot, so e.g. Japanese visitors see a
+      // Japanese-context program thumbnail. Falls back to the default
+      // hero_image (set on the en variant) when no override exists.
+      const overrideKey = `${prog.heroKey}-${locale}`;
+      if (uploads[overrideKey]) {
+        localeData2.hero_image_override = uploads[overrideKey];
+      }
+
       await strapi.documents('api::program.program').update({
         documentId: created.documentId,
         locale,
-        data: {
-          title: localeData.title,
-          slug: localeData.slug,
-          summary: localeData.summary,
-          description: paragraphToBlocks(localeData.description),
-          outcomes: localeData.outcomes.map(text => ({ text })),
-          duration_text: localeData.duration_text,
-        } as never,
+        data: localeData2 as never,
         status: 'published',
       });
     }
