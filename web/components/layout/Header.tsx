@@ -18,11 +18,16 @@ export function Header({
       {/* Tier 1: dark utility bar — country selector + sign in */}
       <div className="bg-brand-navy text-white">
         <Container size="wide">
-          <div className="flex items-center justify-end gap-4 h-9 text-xs">
+          <div className="flex items-center justify-end gap-6 h-10 text-xs">
             <LanguageSwitcher currentLocale={locale} />
-            <span className="text-white/40">|</span>
-            <a href="#about" className="hover:text-brand-gold transition-colors">About Us</a>
-            <a href="#" className="bg-brand-gold text-white px-3 py-1 rounded-sm font-semibold hover:bg-brand-gold-dark transition-colors">
+            <span className="text-white/30">|</span>
+            <a href="#about" className="flex items-center gap-1 text-white hover:text-brand-gold transition-colors font-medium">
+              About Us
+              <svg className="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+              </svg>
+            </a>
+            <a href="#" className="bg-brand-gold text-white px-5 py-1.5 font-bold uppercase tracking-wide hover:bg-brand-gold-dark transition-colors -mr-4">
               Sign In
             </a>
           </div>

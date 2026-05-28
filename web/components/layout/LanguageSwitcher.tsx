@@ -40,13 +40,13 @@ export function LanguageSwitcher({ currentLocale }: { currentLocale: Locale }) {
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
-        className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-brand-navy hover:text-brand-gold transition-colors rounded-md"
+        className="flex items-center gap-2 px-2 py-1 text-xs font-medium text-white hover:text-brand-gold transition-colors"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <span className="text-base">{current.flag}</span>
-        <span className="hidden sm:inline">{current.regionLabel}</span>
-        <svg className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} viewBox="0 0 20 20" fill="currentColor">
+        <span className="text-sm leading-none">{current.flag}</span>
+        <span>{current.regionLabel}</span>
+        <svg className={`w-3 h-3 transition-transform ${open ? "rotate-180" : ""}`} viewBox="0 0 20 20" fill="currentColor">
           <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clipRule="evenodd" />
         </svg>
       </button>
