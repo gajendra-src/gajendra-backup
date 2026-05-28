@@ -301,13 +301,15 @@ function composeHomepageBlocks(
       eyebrow: c.hero_eyebrow,
       headline: c.hero_headline,
       subheading: c.hero_subheading,
-      image: uploads['hero-home'],
+      // Per-locale image (falls back to generic 'hero-home' for en/default).
+      // Demonstrates that media is i18n'd not just text — Japanese sees a
+      // Japanese cultural scene, Brazil sees Rio, Germany sees Berlin, etc.
+      image: uploads[c.hero_image_key ?? 'hero-home'],
       image_focal_point: 'center',
       variant: 'video-bg',
-      video_bg: {
-        // Free stock video used as a placeholder until Landmark's Wistia
-        // account is provisioned. Editor can swap to a Wistia ID via the
-        // wistia_id field at any time.
+      // Per-locale video. US (en) gets a curated Vimeo embed; other locales
+      // share a Pexels stock MP4 placeholder until each region records its own.
+      video_bg: c.hero_video ?? {
         external_url: 'https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4',
         title: 'Homepage hero background',
       },

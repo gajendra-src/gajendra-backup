@@ -462,6 +462,10 @@ export const homepageContent: Record<Locale, {
   cta_button: string;
   stat_main_description: string;
   stat_secondary_description: string;
+  /** Optional per-locale hero video. iframe_url for Vimeo/YouTube embeds, mp4_url for direct video files. */
+  hero_video?: { iframe_url?: string; mp4_url?: string; title?: string };
+  /** Optional per-locale hero image key (from cms/data/seed-images/). Falls back to 'hero-home'. */
+  hero_image_key?: string;
   meta_title: string;
   meta_description: string;
 }> = {
@@ -486,6 +490,10 @@ export const homepageContent: Record<Locale, {
     cta_button: 'Find an Introduction',
     stat_main_description: 'of Landmark Forum participants report a profound and lasting positive shift in their relationships, work, and view of life.',
     stat_secondary_description: 'graduates worldwide across 90+ countries since 1991.',
+    hero_video: {
+      iframe_url: 'https://player.vimeo.com/video/876515587?muted=1&autoplay=1&controls=0&loop=1&app_id=122963',
+      title: 'US homepage hero video',
+    },
     meta_title: 'Landmark Worldwide — Personal & Professional Development',
     meta_description: 'For over 30 years, Landmark has provided people with extraordinary results in their relationships, work, and quality of life. 3.5M+ graduates worldwide.',
   },
@@ -510,6 +518,7 @@ export const homepageContent: Record<Locale, {
     cta_button: 'Find an Introduction',
     stat_main_description: 'of Landmark Forum participants report a profound and lasting positive shift in their relationships, work, and view of life.',
     stat_secondary_description: 'graduates worldwide across 90+ countries since 1991.',
+    hero_image_key: 'hero-home-en-GB',
     meta_title: 'Landmark Worldwide UK — Personal & Professional Development',
     meta_description: 'For over 30 years, Landmark has provided people with extraordinary results in their relationships, work, and quality of life. 3.5M+ graduates worldwide.',
   },
@@ -534,6 +543,7 @@ export const homepageContent: Record<Locale, {
     cta_button: 'Einführung finden',
     stat_main_description: 'der Landmark Forum-Teilnehmer berichten von einer tiefgreifenden und dauerhaften positiven Veränderung in ihren Beziehungen, ihrer Arbeit und ihrer Lebensanschauung.',
     stat_secondary_description: 'Absolventen weltweit in über 90 Ländern seit 1991.',
+    hero_image_key: 'hero-home-de-DE',
     meta_title: 'Landmark Worldwide Deutschland — Persönliche & berufliche Entwicklung',
     meta_description: 'Seit über 30 Jahren bietet Landmark Menschen außergewöhnliche Ergebnisse in Beziehungen, Arbeit und Lebensqualität. 3,5 Mio.+ Absolventen weltweit.',
   },
@@ -558,6 +568,7 @@ export const homepageContent: Record<Locale, {
     cta_button: 'Encontrar uma Introdução',
     stat_main_description: 'dos participantes do Fórum Landmark relatam uma mudança positiva profunda e duradoura em seus relacionamentos, trabalho e visão de vida.',
     stat_secondary_description: 'graduados em todo o mundo em mais de 90 países desde 1991.',
+    hero_image_key: 'hero-home-pt-BR',
     meta_title: 'Landmark Worldwide Brasil — Desenvolvimento Pessoal & Profissional',
     meta_description: 'Há mais de 30 anos, a Landmark proporciona às pessoas resultados extraordinários em relacionamentos, trabalho e qualidade de vida. 3,5M+ graduados em todo o mundo.',
   },
@@ -582,6 +593,7 @@ export const homepageContent: Record<Locale, {
     cta_button: '説明会を探す',
     stat_main_description: 'のランドマーク・フォーラム参加者が、人間関係、仕事、人生観における深く永続的な前向きな変化を報告しています。',
     stat_secondary_description: '1991年以来、90カ国以上で世界中に修了生がいます。',
+    hero_image_key: 'hero-home-ja-JP',
     meta_title: 'ランドマーク・ワールドワイド・ジャパン — パーソナル&プロフェッショナル・ディベロップメント',
     meta_description: '30年以上にわたり、ランドマークは人々の人間関係、仕事、生活の質において非凡な成果をもたらしてきました。世界で350万人以上の修了生。',
   },

@@ -10,12 +10,24 @@ type HeroBlock = Extract<PageBlock, { __component: "blocks.hero" }>;
 export function Hero({ block, locale }: { block: HeroBlock; locale: Locale }) {
   const imageUrl = mediaUrl(block.image);
   const focal = block.image_focal_point ?? "center";
-  const videoBg = block.video_bg as { wistia_id?: string; external_url?: string; title?: string } | undefined;
-  const isVideo = block.variant === "video-bg" && (videoBg?.external_url || videoBg?.wistia_id);
+  const videoBg = block.video_bg as { wistia_id?: string; external_url?: string; iframe_url?: string; title?: string } | undefined;
+  const isVideo = block.variant === "video-bg" && (videoBg?.iframe_url || videoBg?.external_url || videoBg?.wistia_id);
 
   return (
     <section className="relative overflow-hidden bg-brand-navy">
-      {isVideo && videoBg?.external_url ? (
+      {isVideo && videoBg?.iframe_url ? (
+        // Iframe-embed videos (Vimeo / YouTube / Wistia public embed). Wrapped to
+        // cover the section and overflow-clipped so the player UI never bleeds out.
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <iframe
+            src={videoBg.iframe_url}
+            title={videoBg.title ?? "Hero video"}
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.78vh] h-[56.25vw] min-w-full min-h-full border-0"
+          />
+        </div>
+      ) : isVideo && videoBg?.external_url ? (
         <video
           autoPlay
           muted
