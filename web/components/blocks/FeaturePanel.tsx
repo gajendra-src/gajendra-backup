@@ -98,7 +98,7 @@ export function FeaturePanel({ block, locale }: { block: Block; locale: Locale }
                   external={block.secondary_cta.link.kind === "external"}
                   variant="secondary"
                   size="md"
-                  className="!border-white !text-white hover:!bg-white hover:!text-[#695BAE]"
+                  className="!bg-transparent !border-white !text-white hover:!bg-white hover:!text-[#695BAE] hover:!border-white"
                 >
                   {block.secondary_cta.link.label}
                 </Button>
