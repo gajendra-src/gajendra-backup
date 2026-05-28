@@ -130,6 +130,39 @@ export interface BlocksFaqAccordion extends Struct.ComponentSchema {
   };
 }
 
+export interface BlocksFeaturePanel extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_feature_panels';
+  info: {
+    description: "Coloured panel with a featured image overlay + text and CTAs. Used for marquee sections like 'The Forum' on the Landmark homepage.";
+    displayName: 'Feature Panel';
+    icon: 'highlighter';
+  };
+  attributes: {
+    background_style: Schema.Attribute.Enumeration<
+      ['violet', 'navy', 'muted']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'violet'>;
+    body: Schema.Attribute.Blocks & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    image_position: Schema.Attribute.Enumeration<['left', 'right']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'left'>;
+    overlay_cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    overlay_tagline: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    overlay_title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    primary_cta: Schema.Attribute.Component<'shared.cta-button', false>;
+    secondary_cta: Schema.Attribute.Component<'shared.cta-button', false>;
+  };
+}
+
 export interface BlocksHero extends Struct.ComponentSchema {
   collectionName: 'components_blocks_heroes';
   info: {
@@ -756,6 +789,7 @@ declare module '@strapi/strapi' {
       'blocks.cta-group': BlocksCtaGroup;
       'blocks.expert-opinions': BlocksExpertOpinions;
       'blocks.faq-accordion': BlocksFaqAccordion;
+      'blocks.feature-panel': BlocksFeaturePanel;
       'blocks.hero': BlocksHero;
       'blocks.lead-form': BlocksLeadForm;
       'blocks.program-grid': BlocksProgramGrid;

@@ -1117,6 +1117,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'blocks.schedule-widget',
         'blocks.faq-accordion',
         'blocks.expert-opinions',
+        'blocks.feature-panel',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{

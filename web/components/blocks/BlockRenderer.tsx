@@ -16,6 +16,7 @@ import { CourseDetails } from "./CourseDetails";
 import { ExpertOpinions } from "./ExpertOpinions";
 import { RelatedLinks } from "./RelatedLinks";
 import { ScheduleWidget } from "./ScheduleWidget";
+import { FeaturePanel } from "./FeaturePanel";
 
 export function BlockRenderer({
   block,
@@ -42,6 +43,7 @@ export function BlockRenderer({
     case "blocks.expert-opinions":     return <ExpertOpinions block={block} />;
     case "blocks.related-links":       return <RelatedLinks block={block} locale={locale} />;
     case "blocks.schedule-widget":     return <ScheduleWidget block={block} />;
+    case "blocks.feature-panel":       return <FeaturePanel block={block} locale={locale} />;
     default:
       return null;
   }

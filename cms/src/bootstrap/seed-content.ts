@@ -466,6 +466,13 @@ export const homepageContent: Record<Locale, {
   hero_video?: { iframe_url?: string; mp4_url?: string; title?: string };
   /** Optional per-locale hero image key (from cms/data/seed-images/). Falls back to 'hero-home'. */
   hero_image_key?: string;
+  /** Feature panel content (Forum marquee panel below hero) per locale. */
+  feature_overlay_title: string;
+  feature_overlay_tagline: string;
+  feature_overlay_cta: string;
+  feature_body: string;
+  feature_primary_cta: string;
+  feature_secondary_cta: string;
   meta_title: string;
   meta_description: string;
 }> = {
@@ -494,6 +501,12 @@ export const homepageContent: Record<Locale, {
       iframe_url: 'https://player.vimeo.com/video/876515587?muted=1&autoplay=1&controls=0&loop=1&app_id=122963',
       title: 'US homepage hero video',
     },
+    feature_overlay_title: 'The Forum',
+    feature_overlay_tagline: 'An experience like no other.',
+    feature_overlay_cta: 'Hear What People Say',
+    feature_body: 'The Forum dramatically elevates your effectiveness in those areas of life that are most important to you and, at the same time, dramatically improves your overall quality of life. Not your typical course or lecture, The Forum uses some of the most respected and cutting-edge thinking and methodologies in the industry — resulting in unimaginable breakthrough results in just three days.',
+    feature_primary_cta: 'Learn more about The Forum',
+    feature_secondary_cta: 'Watch an Interactive Introduction',
     meta_title: 'Landmark Worldwide — Personal & Professional Development',
     meta_description: 'For over 30 years, Landmark has provided people with extraordinary results in their relationships, work, and quality of life. 3.5M+ graduates worldwide.',
   },
@@ -519,6 +532,12 @@ export const homepageContent: Record<Locale, {
     stat_main_description: 'of Landmark Forum participants report a profound and lasting positive shift in their relationships, work, and view of life.',
     stat_secondary_description: 'graduates worldwide across 90+ countries since 1991.',
     hero_image_key: 'hero-home-en-GB',
+    feature_overlay_title: 'The Forum',
+    feature_overlay_tagline: 'An experience like no other.',
+    feature_overlay_cta: 'Hear What People Say',
+    feature_body: 'The Forum dramatically elevates your effectiveness in those areas of life that are most important to you and, at the same time, dramatically improves your overall quality of life. Not your typical course or lecture, The Forum uses some of the most respected and cutting-edge thinking and methodologies in the industry — resulting in unimaginable breakthrough results in just three days.',
+    feature_primary_cta: 'Learn more about The Forum',
+    feature_secondary_cta: 'Watch an Interactive Introduction',
     meta_title: 'Landmark Worldwide UK — Personal & Professional Development',
     meta_description: 'For over 30 years, Landmark has provided people with extraordinary results in their relationships, work, and quality of life. 3.5M+ graduates worldwide.',
   },
@@ -544,6 +563,12 @@ export const homepageContent: Record<Locale, {
     stat_main_description: 'der Landmark Forum-Teilnehmer berichten von einer tiefgreifenden und dauerhaften positiven Veränderung in ihren Beziehungen, ihrer Arbeit und ihrer Lebensanschauung.',
     stat_secondary_description: 'Absolventen weltweit in über 90 Ländern seit 1991.',
     hero_image_key: 'hero-home-de-DE',
+    feature_overlay_title: 'Das Forum',
+    feature_overlay_tagline: 'Eine Erfahrung wie keine andere.',
+    feature_overlay_cta: 'Stimmen hören',
+    feature_body: 'Das Forum hebt Ihre Wirksamkeit in den wichtigsten Bereichen Ihres Lebens dramatisch an und verbessert gleichzeitig Ihre Lebensqualität insgesamt. Kein typischer Kurs oder Vortrag — Das Forum nutzt einige der angesehensten und modernsten Denkansätze und Methodologien der Branche und führt in nur drei Tagen zu kaum vorstellbaren Durchbrüchen.',
+    feature_primary_cta: 'Mehr über Das Forum erfahren',
+    feature_secondary_cta: 'Interaktive Einführung ansehen',
     meta_title: 'Landmark Worldwide Deutschland — Persönliche & berufliche Entwicklung',
     meta_description: 'Seit über 30 Jahren bietet Landmark Menschen außergewöhnliche Ergebnisse in Beziehungen, Arbeit und Lebensqualität. 3,5 Mio.+ Absolventen weltweit.',
   },
@@ -569,6 +594,12 @@ export const homepageContent: Record<Locale, {
     stat_main_description: 'dos participantes do Fórum Landmark relatam uma mudança positiva profunda e duradoura em seus relacionamentos, trabalho e visão de vida.',
     stat_secondary_description: 'graduados em todo o mundo em mais de 90 países desde 1991.',
     hero_image_key: 'hero-home-pt-BR',
+    feature_overlay_title: 'O Fórum',
+    feature_overlay_tagline: 'Uma experiência como nenhuma outra.',
+    feature_overlay_cta: 'Ouça os depoimentos',
+    feature_body: 'O Fórum eleva drasticamente sua eficácia nas áreas mais importantes da sua vida e, ao mesmo tempo, melhora drasticamente sua qualidade de vida em geral. Não é um curso ou palestra típica — O Fórum usa algumas das abordagens e metodologias mais respeitadas e inovadoras da indústria, resultando em conquistas inimagináveis em apenas três dias.',
+    feature_primary_cta: 'Saiba mais sobre O Fórum',
+    feature_secondary_cta: 'Assistir Introdução Interativa',
     meta_title: 'Landmark Worldwide Brasil — Desenvolvimento Pessoal & Profissional',
     meta_description: 'Há mais de 30 anos, a Landmark proporciona às pessoas resultados extraordinários em relacionamentos, trabalho e qualidade de vida. 3,5M+ graduados em todo o mundo.',
   },
@@ -594,6 +625,12 @@ export const homepageContent: Record<Locale, {
     stat_main_description: 'のランドマーク・フォーラム参加者が、人間関係、仕事、人生観における深く永続的な前向きな変化を報告しています。',
     stat_secondary_description: '1991年以来、90カ国以上で世界中に修了生がいます。',
     hero_image_key: 'hero-home-ja-JP',
+    feature_overlay_title: 'フォーラム',
+    feature_overlay_tagline: '他にはない体験。',
+    feature_overlay_cta: '体験者の声を聞く',
+    feature_body: 'フォーラムは、あなたの人生で最も大切な領域における効果を飛躍的に高めると同時に、人生全体の質を劇的に向上させます。典型的な講座や講義ではありません — フォーラムは業界で最も尊敬され、最先端の思考とメソドロジーを用い、わずか3日間で想像を超える成果をもたらします。',
+    feature_primary_cta: 'フォーラムについて詳しく見る',
+    feature_secondary_cta: 'インタラクティブな紹介動画を見る',
     meta_title: 'ランドマーク・ワールドワイド・ジャパン — パーソナル&プロフェッショナル・ディベロップメント',
     meta_description: '30年以上にわたり、ランドマークは人々の人間関係、仕事、生活の質において非凡な成果をもたらしてきました。世界で350万人以上の修了生。',
   },

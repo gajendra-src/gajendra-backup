@@ -340,11 +340,50 @@ function composeHomepageBlocks(
         experiment_key: 'demo.hero_headline_variant',
       },
     },
+    // Forum feature panel — violet marquee that mirrors landmarkworldwide.com's
+    // "The Forum / An experience like no other" section. Sits directly under
+    // the hero and uses the program's hero image as the overlay portrait.
     {
-      __component: 'blocks.stat-callout',
-      pull_from_global: true,
-      global_key: 'main',
-      description: c.stat_main_description,
+      __component: 'blocks.feature-panel',
+      background_style: 'violet',
+      image: uploads['program-forum'],
+      image_position: 'left',
+      overlay_title: c.feature_overlay_title,
+      overlay_tagline: c.feature_overlay_tagline,
+      overlay_cta: {
+        link: {
+          label: c.feature_overlay_cta,
+          kind: 'anchor',
+          anchor_id: 'testimonials',
+          open_in_new_tab: false,
+          rel_nofollow: false,
+        },
+        style: 'tertiary',
+        size: 'sm',
+      },
+      body: paragraphToBlocks(c.feature_body),
+      primary_cta: {
+        link: {
+          label: c.feature_primary_cta,
+          kind: 'anchor',
+          anchor_id: 'programs',
+          open_in_new_tab: false,
+          rel_nofollow: false,
+        },
+        style: 'tertiary',
+        size: 'md',
+      },
+      secondary_cta: {
+        link: {
+          label: c.feature_secondary_cta,
+          kind: 'external',
+          external_url: 'https://ec.landmark.local/intro-video',
+          open_in_new_tab: false,
+          rel_nofollow: false,
+        },
+        style: 'secondary',
+        size: 'md',
+      },
     },
     {
       __component: 'blocks.value-pillars',
@@ -354,6 +393,14 @@ function composeHomepageBlocks(
         { icon: uploads['pillar-methodology'], heading: c.pillars[1].heading, description: c.pillars[1].description },
         { icon: uploads['pillar-impact'],      heading: c.pillars[2].heading, description: c.pillars[2].description },
       ],
+    },
+    // 94% stat sits AFTER the pillars now, matching Landmark's layout where
+    // the headline figure is a credibility punchline rather than a hero-adjacent block.
+    {
+      __component: 'blocks.stat-callout',
+      pull_from_global: true,
+      global_key: 'main',
+      description: c.stat_main_description,
     },
     {
       __component: 'blocks.program-grid',

@@ -100,7 +100,8 @@
         "blocks.rich-text",
         "blocks.schedule-widget",
         "blocks.faq-accordion",
-        "blocks.expert-opinions"
+        "blocks.expert-opinions",
+        "blocks.feature-panel"
       ],
       "pluginOptions": {
         "i18n": {

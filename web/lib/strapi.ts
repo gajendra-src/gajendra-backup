@@ -101,6 +101,14 @@ export async function getHomepage(locale: Locale) {
               populate: { experts: { populate: { expert_photo: true } } },
             },
             "blocks.course-details": { populate: { daily_schedule: true } },
+            "blocks.feature-panel": {
+              populate: {
+                image: true,
+                overlay_cta: { populate: { link: true } },
+                primary_cta: { populate: { link: true } },
+                secondary_cta: { populate: { link: true } },
+              },
+            },
           },
         },
       },
@@ -375,6 +383,17 @@ export type PageBlock =
       prerequisites?: unknown;
       what_to_bring?: unknown;
       language_of_instruction?: string;
+    })
+  | (BaseBlock<"blocks.feature-panel"> & {
+      background_style: "violet" | "navy" | "muted";
+      image: Media;
+      image_position: "left" | "right";
+      overlay_title: string;
+      overlay_tagline?: string;
+      overlay_cta?: { link: LinkComponent; style?: string; size?: string };
+      body: unknown;
+      primary_cta?: { link: LinkComponent; style?: string };
+      secondary_cta?: { link: LinkComponent; style?: string };
     });
 
 type BaseBlock<TName extends string> = {

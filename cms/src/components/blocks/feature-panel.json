@@ -1,0 +1,61 @@
+{
+  "collectionName": "components_blocks_feature_panels",
+  "info": {
+    "displayName": "Feature Panel",
+    "icon": "highlighter",
+    "description": "Coloured panel with a featured image overlay + text and CTAs. Used for marquee sections like 'The Forum' on the Landmark homepage."
+  },
+  "options": {},
+  "attributes": {
+    "background_style": {
+      "type": "enumeration",
+      "enum": ["violet", "navy", "muted"],
+      "default": "violet",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "required": true
+    },
+    "image_position": {
+      "type": "enumeration",
+      "enum": ["left", "right"],
+      "default": "left",
+      "required": true
+    },
+    "overlay_title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60,
+      "description": "Large title shown over the image (e.g. 'The Forum')."
+    },
+    "overlay_tagline": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Tagline beneath the overlay title (e.g. 'An experience like no other.')."
+    },
+    "overlay_cta": {
+      "type": "component",
+      "component": "shared.cta-button",
+      "repeatable": false,
+      "description": "Optional CTA pinned beneath the overlay tagline (e.g. 'Hear What People Say')."
+    },
+    "body": {
+      "type": "blocks",
+      "required": true,
+      "description": "Descriptive paragraph shown below the image on the same panel background."
+    },
+    "primary_cta": {
+      "type": "component",
+      "component": "shared.cta-button",
+      "repeatable": false
+    },
+    "secondary_cta": {
+      "type": "component",
+      "component": "shared.cta-button",
+      "repeatable": false
+    }
+  }
+}
