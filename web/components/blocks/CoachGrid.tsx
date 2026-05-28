@@ -32,11 +32,11 @@ export function CoachGrid({ block }: { block: Block }) {
                 )}
                 <h3 className="text-xl text-brand-navy mb-1">{coach.name}</h3>
                 <p className="text-sm text-brand-gold uppercase tracking-wider mb-4">{coach.title}</p>
-                {coach.bio && (
+                {coach.bio ? (
                   <p className="text-sm text-brand-muted">
                     {((coach.bio as { children: { text?: string }[] }[])?.[0]?.children?.map(c => c.text).join("")) ?? ""}
                   </p>
-                )}
+                ) : null}
               </div>
             );
           })}
