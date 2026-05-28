@@ -25,7 +25,7 @@
     },
     "background_style": {
       "type": "enumeration",
-      "enum": ["default", "accent", "muted", "image"],
+      "enum": ["default", "accent", "violet", "muted", "image"],
       "default": "default"
     },
     "background_image": {

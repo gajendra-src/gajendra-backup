@@ -284,6 +284,7 @@ export type PageBlock =
       image: Media;
       image_focal_point: string;
       variant: string;
+      video_bg?: { wistia_id?: string; external_url?: string; title?: string };
       primary_cta?: { link: LinkComponent; style?: string; size?: string; experiment_key?: string };
       secondary_cta?: { link: LinkComponent; style?: string; size?: string };
     })

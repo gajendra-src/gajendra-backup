@@ -63,7 +63,7 @@ export interface BlocksCtaGroup extends Struct.ComponentSchema {
   attributes: {
     background_image: Schema.Attribute.Media<'images'>;
     background_style: Schema.Attribute.Enumeration<
-      ['default', 'accent', 'muted', 'image']
+      ['default', 'accent', 'violet', 'muted', 'image']
     > &
       Schema.Attribute.DefaultTo<'default'>;
     ctas: Schema.Attribute.Component<'shared.cta-button', true> &
@@ -740,9 +740,10 @@ export interface SharedWistiaVideo extends Struct.ComponentSchema {
   };
   attributes: {
     duration_seconds: Schema.Attribute.Integer;
+    external_url: Schema.Attribute.String;
     poster_override: Schema.Attribute.Media<'images'>;
     title: Schema.Attribute.String;
-    wistia_id: Schema.Attribute.String & Schema.Attribute.Required;
+    wistia_id: Schema.Attribute.String;
   };
 }
 

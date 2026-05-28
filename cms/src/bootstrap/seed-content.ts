@@ -591,9 +591,9 @@ export const siteNavigation: Record<Locale, {
 }> = {
   'en': {
     header_links: [
-      { label: 'Programs',     kind: 'anchor', anchor_id: 'programs' },
-      { label: 'Stories',      kind: 'anchor', anchor_id: 'testimonials' },
-      { label: 'About',        kind: 'anchor', anchor_id: 'about' },
+      { label: 'The Landmark Forum', kind: 'anchor', anchor_id: 'programs' },
+      { label: 'Advanced Programs',  kind: 'anchor', anchor_id: 'programs' },
+      { label: 'Subscription',       kind: 'anchor', anchor_id: 'programs' },
     ],
     header_cta_label: 'Schedule & Register',
     footer_columns: [

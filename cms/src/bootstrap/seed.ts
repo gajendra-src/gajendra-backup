@@ -13,7 +13,42 @@ import {
 
 const SEED_MARKER_SLUG = 'the-landmark-forum';
 
+const RESETTABLE_TYPES = [
+  'api::page.page',
+  'api::program.program',
+  'api::coach.coach',
+  'api::testimonial.testimonial',
+  'api::lead-form-config.lead-form-config',
+  'api::site-navigation.site-navigation',
+  'api::global-setting.global-setting',
+] as const;
+
+async function resetSeedData(strapi: Core.Strapi) {
+  strapi.log.warn('[bootstrap] SEED_RESET=true — wiping all seeded content + uploads');
+  for (const uid of RESETTABLE_TYPES) {
+    const entries = await strapi.documents(uid as never).findMany({});
+    for (const e of entries) {
+      await strapi.documents(uid as never).delete({ documentId: (e as { documentId: string }).documentId } as never);
+    }
+    strapi.log.info(`[bootstrap]   deleted ${entries.length} entries from ${uid}`);
+  }
+  // Wipe upload records too so images re-upload from disk with fresh content
+  const files = await strapi.db.query('plugin::upload.file').findMany({});
+  for (const f of files) {
+    try {
+      await strapi.plugin('upload').service('upload').remove(f);
+    } catch (err) {
+      // Best-effort — physical file may be missing on ephemeral filesystem
+    }
+  }
+  strapi.log.info(`[bootstrap]   deleted ${files.length} upload records`);
+}
+
 export async function seedDemoContent(strapi: Core.Strapi) {
+  if (process.env.SEED_RESET === 'true') {
+    await resetSeedData(strapi);
+  }
+
   // Idempotency: if marker exists, skip.
   const existing = await strapi.documents('api::program.program').findMany({
     filters: { slug: SEED_MARKER_SLUG },
@@ -274,7 +309,14 @@ function composeHomepageBlocks(
       subheading: c.hero_subheading,
       image: uploads['hero-home'],
       image_focal_point: 'center',
-      variant: 'default',
+      variant: 'video-bg',
+      video_bg: {
+        // Free stock video used as a placeholder until Landmark's Wistia
+        // account is provisioned. Editor can swap to a Wistia ID via the
+        // wistia_id field at any time.
+        external_url: 'https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4',
+        title: 'Homepage hero background',
+      },
       primary_cta: {
         link: {
           label: c.hero_primary_cta,
@@ -286,17 +328,6 @@ function composeHomepageBlocks(
         style: 'primary',
         size: 'lg',
         experiment_key: 'demo.hero_headline_variant',
-      },
-      secondary_cta: {
-        link: {
-          label: c.hero_secondary_cta,
-          kind: 'external',
-          external_url: 'https://ec.landmark.local/free-intro',
-          open_in_new_tab: false,
-          rel_nofollow: false,
-        },
-        style: 'secondary',
-        size: 'lg',
       },
     },
     {
@@ -352,7 +383,7 @@ function composeHomepageBlocks(
           size: 'lg',
         },
       ],
-      background_style: 'accent',
+      background_style: 'violet',
     },
   ];
 }

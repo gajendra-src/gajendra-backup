@@ -6,24 +6,27 @@ import type { Locale } from "@/lib/locales";
 type CtaBlock = Extract<PageBlock, { __component: "blocks.cta-group" }>;
 
 export function CtaGroup({ block, locale }: { block: CtaBlock; locale: Locale }) {
+  const onDark = block.background_style === "accent" || block.background_style === "violet" || block.background_style === "default";
+
   const bg =
     block.background_style === "accent"
-      ? "bg-brand-gold text-brand-navy"
+      ? "bg-brand-gold"
+      : block.background_style === "violet"
+      ? "bg-[#695BAE]"
       : block.background_style === "muted"
-      ? "bg-brand-cream text-brand-navy"
-      : "bg-brand-navy text-white";
+      ? "bg-brand-cream"
+      : "bg-brand-navy";
 
-  const subTextClass =
-    block.background_style === "accent" || block.background_style === "muted"
-      ? "text-brand-navy/80"
-      : "text-white/80";
+  const headingClass = onDark ? "text-white" : "text-brand-navy";
+  const subTextClass = onDark ? "text-white/85" : "text-brand-muted";
+  const ctaVariant: "tertiary" | "primary" = onDark ? "tertiary" : "primary";
 
   return (
     <section className={`py-20 ${bg}`}>
       <Container>
         <div className="text-center max-w-3xl mx-auto">
           {block.heading && (
-            <h2 className={`text-4xl md:text-5xl ${block.background_style === "accent" || block.background_style === "muted" ? "text-brand-navy" : "text-white"}`}>
+            <h2 className={`text-4xl md:text-5xl font-bold ${headingClass}`}>
               {block.heading}
             </h2>
           )}
@@ -36,7 +39,7 @@ export function CtaGroup({ block, locale }: { block: CtaBlock; locale: Locale })
                 key={cta.id}
                 href={resolveCta(cta.link, locale)}
                 external={cta.link.kind === "external"}
-                variant={block.background_style === "accent" ? "primary" : "tertiary"}
+                variant={ctaVariant}
                 size="lg"
               >
                 {cta.link.label}
