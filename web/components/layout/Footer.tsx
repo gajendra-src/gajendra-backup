@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import type { Locale } from "@/lib/locales";
 import type { SiteNavigationEntry } from "@/lib/strapi";
@@ -15,12 +16,13 @@ export function Footer({
       <Container>
         <div className="py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
           <div>
-            <div className="font-serif text-2xl font-semibold tracking-tight mb-2">
-              LANDMARK<span className="text-brand-gold">.</span>
-            </div>
-            <div className="font-serif text-xs uppercase tracking-[0.2em] text-white/60 mb-6">
-              Worldwide
-            </div>
+            <Image
+              src="/landmark-logo.svg"
+              alt="Landmark Worldwide"
+              width={169}
+              height={25}
+              className="h-6 w-auto mb-6 brightness-0 invert"
+            />
             <p className="text-sm text-white/70 leading-relaxed">
               Since 1991. 3.5 million graduates. 90+ countries.
             </p>

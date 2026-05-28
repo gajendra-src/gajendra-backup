@@ -15,7 +15,7 @@ export function ExpertOpinions({ block }: { block: Block }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {experts.map(e => (
             <div key={e.id} className="bg-white p-8 rounded-lg shadow-sm">
-              <p className="font-serif text-lg text-brand-navy leading-snug mb-6">"{e.quote}"</p>
+              <p className="text-lg text-brand-navy leading-snug mb-6">"{e.quote}"</p>
               <div className="text-sm">
                 <div className="font-semibold text-brand-navy">{e.expert_name}</div>
                 <div className="text-brand-muted">{e.expert_title} {e.expert_institution && `· ${e.expert_institution}`}</div>

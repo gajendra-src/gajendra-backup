@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -13,32 +14,33 @@ export function Header({
   nav: SiteNavigationEntry | null;
 }) {
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-brand-stone">
-      <Container>
+    <header className="sticky top-0 z-40 bg-brand-navy">
+      <Container size="wide">
         <div className="flex items-center justify-between h-20">
-          <Link href={`/${locale}`} className="flex items-center gap-2 group">
-            <span className="font-serif text-2xl font-semibold text-brand-navy tracking-tight">
-              LANDMARK
-            </span>
-            <span className="w-1.5 h-1.5 bg-brand-gold mt-1"></span>
-            <span className="hidden sm:inline font-serif text-xs uppercase tracking-[0.18em] text-brand-navy ml-1">
-              Worldwide
-            </span>
+          <Link href={`/${locale}`} className="flex items-center" aria-label="Landmark Worldwide — Home">
+            <Image
+              src="/landmark-logo.svg"
+              alt="Landmark Worldwide"
+              width={169}
+              height={25}
+              priority
+              className="h-6 w-auto"
+            />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-7">
             {nav?.header_links?.map((link, i) => (
               <a
                 key={i}
                 href={resolveHref(link, locale)}
-                className="text-sm font-medium text-brand-navy hover:text-brand-gold transition-colors"
+                className="text-sm font-medium text-white/90 hover:text-brand-gold transition-colors uppercase tracking-wide"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <LanguageSwitcher currentLocale={locale} />
             {nav?.header_cta && (
               <Button

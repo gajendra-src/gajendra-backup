@@ -12,23 +12,27 @@ type ButtonProps = {
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center font-semibold tracking-wide transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
+  "inline-flex items-center justify-center font-bold tracking-wide transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold rounded-full";
 
 const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-6 py-3 text-base",
-  lg: "px-8 py-4 text-base",
+  sm: "px-5 py-2 text-sm",
+  md: "px-6 py-3 text-sm",
+  lg: "px-8 py-3.5 text-base",
 };
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
+  // Primary = Landmark green pill, white text → peacock on hover
   primary:
-    "bg-brand-navy text-white hover:bg-brand-navy-dark shadow-sm hover:shadow-md",
+    "bg-brand-gold text-white hover:bg-brand-navy hover:text-white",
+  // Secondary = white pill, green border + text → peacock border/text on hover
   secondary:
-    "bg-white text-brand-navy border-2 border-brand-navy hover:bg-brand-navy hover:text-white",
+    "bg-white text-brand-gold border-2 border-brand-gold hover:bg-brand-navy hover:border-brand-navy hover:text-white",
+  // Tertiary = same as secondary but inverted (used on green/dark backgrounds where we want a white pill)
   tertiary:
-    "bg-brand-gold text-brand-navy hover:bg-brand-gold-dark hover:text-white shadow-sm",
+    "bg-white text-brand-gold hover:bg-brand-navy hover:text-white",
+  // Text = inline-ish link
   text:
-    "text-brand-navy underline-offset-4 hover:underline px-2",
+    "text-brand-gold underline-offset-4 hover:underline px-2 rounded-none",
 };
 
 export function Button({

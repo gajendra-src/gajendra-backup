@@ -52,8 +52,8 @@ function TestimonialClient({ block, testimonials }: { block: Block; testimonials
 
         <div key={t.id} className="max-w-4xl mx-auto demo-fade">
           <div className="text-center">
-            <div className="text-7xl text-brand-gold leading-none font-serif">"</div>
-            <blockquote className="font-serif text-2xl md:text-3xl text-brand-navy leading-snug -mt-6">
+            <div className="text-7xl text-brand-gold leading-none">"</div>
+            <blockquote className="text-2xl md:text-3xl text-brand-navy leading-snug -mt-6">
               {t.quote}
             </blockquote>
             <div className="mt-10 flex items-center justify-center gap-4">

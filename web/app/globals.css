@@ -2,25 +2,41 @@
 
 /* -----------------------------------------------------------------------
    Landmark Worldwide design tokens
+   Source: live inspection of landmarkworldwide.com brand system
+   -----------------------------------------------------------------------
+   Naming note: we kept the original brand-* token names from the prototype
+   (brand-navy, brand-gold, brand-cream, etc.) and re-mapped the values to
+   Landmark's actual palette so all 16 block components inherit the new
+   look without per-component changes:
+
+     brand-navy        → Peacock dark-teal #0D2D31 (was #1B3A6B)
+     brand-navy-dark   → deeper peacock for hover
+     brand-gold        → Landmark Green #217A00 (was gold #C9A961)
+     brand-cream       → Limestone #EFEDE7 (was #F7F4EE)
+     brand-stone       → Rock beige #D6CFCA (was #E8E2D4)
+     brand-ink         → Peacock for body text headings #0D2D31
+     brand-muted       → Slate #757171 (was #6B6760)
    ----------------------------------------------------------------------- */
 
 @theme {
-  /* Brand colours */
-  --color-brand-navy:        #1B3A6B;
-  --color-brand-navy-dark:   #102347;
-  --color-brand-navy-light:  #2D5290;
-  --color-brand-gold:        #C9A961;
-  --color-brand-gold-dark:   #A88840;
-  --color-brand-cream:       #F7F4EE;
-  --color-brand-stone:       #E8E2D4;
-  --color-brand-ink:         #1A1814;
-  --color-brand-muted:       #6B6760;
+  /* Brand colours — mapped from real Landmark CSS */
+  --color-brand-navy:        #0D2D31;
+  --color-brand-navy-dark:   #061a1d;
+  --color-brand-navy-light:  #1a4448;
+  --color-brand-gold:        #217A00;
+  --color-brand-gold-dark:   #186100;
+  --color-brand-cream:       #EFEDE7;
+  --color-brand-stone:       #D6CFCA;
+  --color-brand-ink:         #0D2D31;
+  --color-brand-muted:       #757171;
+  --color-brand-coral:       #F06449;
 
-  /* Typography */
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  /* Typography — Landmark uses Objektiv MK3 (Adobe Typekit); we use Inter
+     as the closest free fallback (which Landmark also loads as fallback) */
   --font-sans:  'Inter', -apple-system, system-ui, sans-serif;
+  --font-display: 'Inter', -apple-system, system-ui, sans-serif;
 
-  /* Spacing scale extensions */
+  /* Spacing extensions */
   --spacing-section: 5rem;
 }
 
@@ -41,22 +57,16 @@ body {
   line-height: 1.55;
 }
 
-/* Display headings use the serif */
-h1, h2, h3, .display {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+/* All headings: sans-serif, bold, peacock — Landmark style */
+h1, h2, h3, h4, h5, h6, .display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-brand-navy);
   line-height: 1.1;
 }
 
-h4, h5, h6 {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  color: var(--color-brand-navy);
-}
-
-/* Utility: Landmark gold accent rule */
+/* Landmark green accent rule under headings */
 .landmark-rule::before {
   content: '';
   display: block;
@@ -66,13 +76,13 @@ h4, h5, h6 {
   margin-bottom: 1rem;
 }
 
-/* Hover/focus visible styling for accessible interactive elements */
+/* Focus outlines use Landmark green */
 :focus-visible {
   outline: 2px solid var(--color-brand-gold);
   outline-offset: 2px;
 }
 
-/* Smooth fade for live A/B variant flips */
+/* Smooth fade for live A/B variant flips and language switches */
 .demo-fade {
   animation: demoFade 250ms ease-out;
 }

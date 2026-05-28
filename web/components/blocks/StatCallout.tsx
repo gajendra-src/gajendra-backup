@@ -30,12 +30,12 @@ export function StatCallout({
       <Container>
         <div className="flex flex-col md:flex-row md:items-center gap-10 md:gap-16">
           <div className="md:w-1/3">
-            <div className="font-serif text-7xl md:text-8xl font-semibold text-brand-navy leading-none">
+            <div className="text-7xl md:text-8xl font-semibold text-brand-navy leading-none">
               {figure}
             </div>
           </div>
           <div className="md:flex-1">
-            <p className="text-xl md:text-2xl font-serif text-brand-navy leading-snug max-w-2xl">
+            <p className="text-xl md:text-2xl text-brand-navy leading-snug max-w-2xl">
               {description}
             </p>
             {block.source_note && (
