@@ -14,48 +14,67 @@ export function Header({
   nav: SiteNavigationEntry | null;
 }) {
   return (
-    <header className="sticky top-0 z-40 bg-brand-navy">
-      <Container size="wide">
-        <div className="flex items-center justify-between h-20">
-          <Link href={`/${locale}`} className="flex items-center" aria-label="Landmark Worldwide — Home">
-            <Image
-              src="/landmark-logo.svg"
-              alt="Landmark Worldwide"
-              width={169}
-              height={25}
-              priority
-              className="h-6 w-auto"
-            />
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-7">
-            {nav?.header_links?.map((link, i) => (
-              <a
-                key={i}
-                href={resolveHref(link, locale)}
-                className="text-sm font-medium text-white/90 hover:text-brand-gold transition-colors uppercase tracking-wide"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-40">
+      {/* Tier 1: dark utility bar — country selector + sign in */}
+      <div className="bg-brand-navy text-white">
+        <Container size="wide">
+          <div className="flex items-center justify-end gap-4 h-9 text-xs">
             <LanguageSwitcher currentLocale={locale} />
-            {nav?.header_cta && (
-              <Button
-                href={resolveHref(nav.header_cta.link, locale)}
-                variant="primary"
-                size="sm"
-                external={nav.header_cta.link.kind === "external"}
-                className="hidden sm:inline-flex"
-              >
-                {nav.header_cta.link.label}
-              </Button>
-            )}
+            <span className="text-white/40">|</span>
+            <a href="#about" className="hover:text-brand-gold transition-colors">About Us</a>
+            <a href="#" className="bg-brand-gold text-white px-3 py-1 rounded-sm font-semibold hover:bg-brand-gold-dark transition-colors">
+              Sign In
+            </a>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </div>
+
+      {/* Tier 2: white main header — logo + main nav + primary CTA */}
+      <div className="bg-white border-b border-brand-stone/60">
+        <Container size="wide">
+          <div className="flex items-center justify-between h-16">
+            <Link href={`/${locale}`} className="flex items-center" aria-label="Landmark Worldwide — Home">
+              <Image
+                src="/landmark-logo.svg"
+                alt="Landmark Worldwide"
+                width={169}
+                height={25}
+                priority
+                className="h-7 w-auto"
+              />
+            </Link>
+
+            <nav className="hidden md:flex items-center gap-8">
+              {nav?.header_links?.map((link, i) => (
+                <a
+                  key={i}
+                  href={resolveHref(link, locale)}
+                  className="text-sm font-semibold text-brand-navy hover:text-brand-gold transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-3">
+              {nav?.header_cta && (
+                <Button
+                  href={resolveHref(nav.header_cta.link, locale)}
+                  variant="primary"
+                  size="sm"
+                  external={nav.header_cta.link.kind === "external"}
+                  className="hidden sm:inline-flex"
+                >
+                  {nav.header_cta.link.label}
+                </Button>
+              )}
+              <button aria-label="Search" className="text-brand-navy hover:text-brand-gold transition-colors p-1.5 border border-brand-stone rounded-full">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.45 4.39l3.58 3.58a.75.75 0 11-1.06 1.06l-3.58-3.58A7 7 0 012 9z" clipRule="evenodd" /></svg>
+              </button>
+            </div>
+          </div>
+        </Container>
+      </div>
     </header>
   );
 }

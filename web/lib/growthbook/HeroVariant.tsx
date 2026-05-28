@@ -37,7 +37,7 @@ export function GrowthBookHeroHeadline({
 
   if (!experimentKey) {
     return (
-      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-[1.05] tracking-tight">
+      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-brand-navy font-bold leading-[1.05] tracking-tight">
         {defaultHeadline}
       </h1>
     );
@@ -51,7 +51,7 @@ export function GrowthBookHeroHeadline({
     <>
       <h1
         key={variant}
-        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-[1.05] tracking-tight demo-fade"
+        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-brand-navy font-bold leading-[1.05] tracking-tight demo-fade"
       >
         {headline}
       </h1>
