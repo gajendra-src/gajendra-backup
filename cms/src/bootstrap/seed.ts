@@ -26,22 +26,16 @@ const RESETTABLE_TYPES = [
 async function resetSeedData(strapi: Core.Strapi) {
   strapi.log.warn('[bootstrap] SEED_RESET=true — wiping all seeded content + uploads');
   for (const uid of RESETTABLE_TYPES) {
-    const entries = await strapi.documents(uid as never).findMany({});
-    for (const e of entries) {
-      await strapi.documents(uid as never).delete({ documentId: (e as { documentId: string }).documentId } as never);
-    }
-    strapi.log.info(`[bootstrap]   deleted ${entries.length} entries from ${uid}`);
+    // db.query.deleteMany hits the SQL table directly — wipes all rows
+    // across all locales and draft/published variants, which strapi.documents
+    // .delete by documentId can miss when localized variants exist.
+    const result = await strapi.db.query(uid as never).deleteMany({} as never);
+    const count = (result as { count?: number })?.count ?? 0;
+    strapi.log.info(`[bootstrap]   wiped ${count} rows from ${uid}`);
   }
-  // Wipe upload records too so images re-upload from disk with fresh content
-  const files = await strapi.db.query('plugin::upload.file').findMany({});
-  for (const f of files) {
-    try {
-      await strapi.plugin('upload').service('upload').remove(f);
-    } catch (err) {
-      // Best-effort — physical file may be missing on ephemeral filesystem
-    }
-  }
-  strapi.log.info(`[bootstrap]   deleted ${files.length} upload records`);
+  const fileDelete = await strapi.db.query('plugin::upload.file').deleteMany({});
+  const fileCount = (fileDelete as { count?: number })?.count ?? 0;
+  strapi.log.info(`[bootstrap]   wiped ${fileCount} upload records`);
 }
 
 export async function seedDemoContent(strapi: Core.Strapi) {
