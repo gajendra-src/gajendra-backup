@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_blocks_two_columns",
+  "info": {
+    "displayName": "Two Column",
+    "icon": "th-large",
+    "description": "Two-column block with media on one side and text on the other. Alternate media_position for visual rhythm."
+  },
+  "options": {},
+  "attributes": {
+    "media_position": {
+      "type": "enumeration",
+      "enum": ["left", "right"],
+      "default": "left",
+      "required": true
+    },
+    "media": {
+      "type": "component",
+      "component": "shared.media",
+      "repeatable": false,
+      "required": true
+    },
+    "heading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "body": {
+      "type": "blocks",
+      "required": true
+    },
+    "cta": {
+      "type": "component",
+      "component": "shared.cta-button",
+      "repeatable": false
+    },
+    "background_style": {
+      "type": "enumeration",
+      "enum": ["default", "muted"],
+      "default": "default"
+    }
+  }
+}

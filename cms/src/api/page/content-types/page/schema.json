@@ -1,0 +1,112 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Page",
+    "description": "Generic landing page composed of editorial blocks. Homepage (slug '/'), About, Newsroom, Research, Resources, Vanto Group, and other bespoke landing pages."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "unique": true
+    },
+    "page_kind": {
+      "type": "enumeration",
+      "enum": [
+        "home",
+        "about",
+        "newsroom",
+        "research",
+        "resources",
+        "vanto",
+        "legal",
+        "generic"
+      ],
+      "default": "generic",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::page.page",
+      "inversedBy": "children",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "children": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::page.page",
+      "mappedBy": "parent"
+    },
+    "blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "blocks.hero",
+        "blocks.stat-callout",
+        "blocks.value-pillars",
+        "blocks.program-grid",
+        "blocks.testimonial-carousel",
+        "blocks.video-embed",
+        "blocks.cta-group",
+        "blocks.lead-form",
+        "blocks.two-column",
+        "blocks.coach-grid",
+        "blocks.related-links",
+        "blocks.rich-text",
+        "blocks.schedule-widget",
+        "blocks.faq-accordion",
+        "blocks.expert-opinions"
+      ],
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    }
+  }
+}

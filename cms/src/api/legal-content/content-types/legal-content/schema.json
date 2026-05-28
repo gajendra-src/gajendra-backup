@@ -1,0 +1,104 @@
+{
+  "kind": "collectionType",
+  "collectionName": "legal_contents",
+  "info": {
+    "singularName": "legal-content",
+    "pluralName": "legal-contents",
+    "displayName": "Legal Content",
+    "description": "Terms, privacy, GDPR notices, regional disclaimers. Strict per-locale entries with no fallback. Regional legal review required before publish."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "unique": true
+    },
+    "kind": {
+      "type": "enumeration",
+      "enum": [
+        "terms-of-service",
+        "privacy-policy",
+        "cookie-policy",
+        "gdpr-notice",
+        "regional-disclaimer",
+        "accessibility-statement",
+        "other"
+      ],
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "body": {
+      "type": "blocks",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "effective_date": {
+      "type": "date",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "legal_owner": {
+      "type": "string",
+      "required": true,
+      "description": "Name of the regional legal contact accountable for this entry. Required for audit trail.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "review_required_by": {
+      "type": "date",
+      "description": "Next scheduled review date. Backend cron alerts owner when this approaches.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "fallback_disabled_note": {
+      "type": "string",
+      "default": "Locale fallback is disabled for legal-content. If a locale entry is missing, the legal route returns 404 for that locale rather than falling back.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    }
+  }
+}

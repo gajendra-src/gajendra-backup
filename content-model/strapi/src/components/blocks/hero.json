@@ -1,0 +1,57 @@
+{
+  "collectionName": "components_blocks_heroes",
+  "info": {
+    "displayName": "Hero",
+    "icon": "rocket",
+    "description": "Above-the-fold hero block. One per page, always first."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "headline": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "subheading": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "required": true
+    },
+    "image_focal_point": {
+      "type": "enumeration",
+      "enum": ["center", "top", "bottom", "left", "right"],
+      "default": "center"
+    },
+    "primary_cta": {
+      "type": "component",
+      "component": "shared.cta-button",
+      "repeatable": false
+    },
+    "secondary_cta": {
+      "type": "component",
+      "component": "shared.cta-button",
+      "repeatable": false
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": ["default", "video-bg", "left-aligned", "minimal"],
+      "default": "default",
+      "required": true
+    },
+    "video_bg": {
+      "type": "component",
+      "component": "shared.wistia-video",
+      "repeatable": false,
+      "description": "Required when variant is 'video-bg'. Image field then serves as poster fallback."
+    }
+  }
+}

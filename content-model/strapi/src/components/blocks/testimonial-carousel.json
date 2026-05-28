@@ -1,0 +1,49 @@
+{
+  "collectionName": "components_blocks_testimonial_carousels",
+  "info": {
+    "displayName": "Testimonial Carousel",
+    "icon": "quote-right",
+    "description": "Rotating testimonial cards. Prefer auto-by-program on program pages."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "selection_mode": {
+      "type": "enumeration",
+      "enum": ["manual", "auto-by-program", "auto-featured"],
+      "default": "auto-featured",
+      "required": true
+    },
+    "testimonials": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::testimonial.testimonial",
+      "description": "Used when selection_mode is 'manual'."
+    },
+    "filter_by_program": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::program.program",
+      "description": "Used when selection_mode is 'auto-by-program'."
+    },
+    "max_items": {
+      "type": "integer",
+      "default": 6,
+      "min": 1,
+      "max": 20
+    },
+    "autoplay": {
+      "type": "boolean",
+      "default": true
+    },
+    "autoplay_interval_ms": {
+      "type": "integer",
+      "default": 6000,
+      "min": 2000,
+      "max": 20000
+    }
+  }
+}

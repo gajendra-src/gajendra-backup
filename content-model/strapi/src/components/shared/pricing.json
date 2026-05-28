@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_shared_pricing",
+  "info": {
+    "displayName": "Pricing",
+    "icon": "money-bill",
+    "description": "Price display. Currently used by Coaching program."
+  },
+  "options": {},
+  "attributes": {
+    "amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "currency": {
+      "type": "enumeration",
+      "enum": ["USD", "EUR", "GBP", "CAD", "AUD", "NZD", "INR", "SGD", "ZAR", "BRL", "HKD", "KES", "TRY", "KRW", "JPY", "THB", "MXN", "DKK", "SEK"],
+      "required": true
+    },
+    "period": {
+      "type": "enumeration",
+      "enum": ["one-time", "per-session", "per-month", "per-year", "package"],
+      "required": true,
+      "default": "one-time"
+    },
+    "package_session_count": {
+      "type": "integer",
+      "description": "Required when period is 'package' — e.g. 10 for a 10-session package."
+    },
+    "fine_print": {
+      "type": "text",
+      "description": "Disclaimer or qualifier text shown beneath the price."
+    }
+  }
+}

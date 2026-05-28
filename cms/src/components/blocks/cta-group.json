@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_blocks_cta_groups",
+  "info": {
+    "displayName": "CTA Group",
+    "icon": "bullhorn",
+    "description": "1-3 action buttons in a row. Use for mid- or end-of-page action."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "subheading": {
+      "type": "text",
+      "maxLength": 240
+    },
+    "ctas": {
+      "type": "component",
+      "component": "shared.cta-button",
+      "repeatable": true,
+      "min": 1,
+      "max": 3,
+      "required": true
+    },
+    "background_style": {
+      "type": "enumeration",
+      "enum": ["default", "accent", "muted", "image"],
+      "default": "default"
+    },
+    "background_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Required when background_style is 'image'."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_shared_vanto_credibility",
+  "info": {
+    "displayName": "Vanto Credibility",
+    "icon": "trophy",
+    "description": "Vanto Group credibility signal block, surfaced from global-settings."
+  },
+  "options": {},
+  "attributes": {
+    "headline": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text"
+    },
+    "award_logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "external_link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    }
+  }
+}

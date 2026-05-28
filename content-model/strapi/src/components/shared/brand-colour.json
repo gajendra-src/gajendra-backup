@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_shared_brand_colours",
+  "info": {
+    "displayName": "Brand Colour",
+    "icon": "palette",
+    "description": "Named brand colour used inside global-settings."
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Semantic name, e.g. 'primary', 'accent', 'surface-muted'."
+    },
+    "hex": {
+      "type": "string",
+      "required": true,
+      "regex": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+    },
+    "usage_note": {
+      "type": "text"
+    }
+  }
+}

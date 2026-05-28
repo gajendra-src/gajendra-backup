@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_shared_media",
+  "info": {
+    "displayName": "Media",
+    "icon": "picture",
+    "description": "Image or Wistia video, with caption and accessibility text."
+  },
+  "options": {},
+  "attributes": {
+    "kind": {
+      "type": "enumeration",
+      "enum": ["image", "wistia-video"],
+      "required": true,
+      "default": "image"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "video": {
+      "type": "component",
+      "component": "shared.wistia-video",
+      "repeatable": false
+    },
+    "alt_text": {
+      "type": "string",
+      "required": true,
+      "description": "Required for accessibility. For decorative-only images, set to empty string explicitly and check is_decorative."
+    },
+    "is_decorative": {
+      "type": "boolean",
+      "default": false
+    },
+    "caption": {
+      "type": "text"
+    }
+  }
+}

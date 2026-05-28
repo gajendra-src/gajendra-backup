@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "testimonials",
+  "info": {
+    "singularName": "testimonial",
+    "pluralName": "testimonials",
+    "displayName": "Testimonial",
+    "description": "Participant quote with attribution. Surfaced via the Testimonial Carousel block."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "quote": {
+      "type": "text",
+      "required": true,
+      "maxLength": 600,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "attribution_name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120,
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    },
+    "attribution_title": {
+      "type": "string",
+      "maxLength": 120,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "attribution_location": {
+      "type": "string",
+      "maxLength": 120,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "portrait": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    },
+    "program": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::program.program",
+      "inversedBy": "testimonials"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    },
+    "source_locale": {
+      "type": "string",
+      "description": "Locale this testimonial was originally captured in. Useful for translation provenance.",
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    }
+  }
+}

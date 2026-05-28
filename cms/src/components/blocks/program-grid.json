@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_blocks_program_grids",
+  "info": {
+    "displayName": "Program Grid",
+    "icon": "th",
+    "description": "Curated grid or list of program cards. Card content is sourced from the related Program entries."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "programs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::program.program"
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": ["grid-3", "grid-2", "list"],
+      "default": "grid-3",
+      "required": true
+    },
+    "show_descriptions": {
+      "type": "boolean",
+      "default": true
+    },
+    "show_cta_per_card": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

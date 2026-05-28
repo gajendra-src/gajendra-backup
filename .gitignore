@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+dist/
+build/
+.turbo/
+
+# Strapi
+cms/.cache/
+cms/build/
+cms/dist/
+cms/.tmp/
+cms/database/
+cms/public/uploads/
+cms/exports/
+
+# Env files
+.env
+.env.local
+.env*.local
+!.env.example
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# GrowthBook / Docker volumes
+.docker-data/

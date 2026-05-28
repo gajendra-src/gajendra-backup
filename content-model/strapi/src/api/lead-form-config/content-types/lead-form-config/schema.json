@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lead_form_configs",
+  "info": {
+    "singularName": "lead-form-config",
+    "pluralName": "lead-form-configs",
+    "displayName": "Lead Form Config",
+    "description": "Reusable lead-form field configuration. Referenced by the Lead Form block."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "description": "Internal identifier, e.g. 'default', 'coaching', 'corporate'."
+    },
+    "include_name": { "type": "boolean", "default": true },
+    "include_email": { "type": "boolean", "default": true },
+    "include_phone": { "type": "boolean", "default": true },
+    "include_country": { "type": "boolean", "default": false },
+    "include_timezone": { "type": "boolean", "default": false },
+    "include_interests": { "type": "boolean", "default": true },
+    "interest_options": {
+      "type": "json",
+      "description": "When include_interests is true, the editor-defined list of checkbox options as JSON array of {value, label_i18n_key}."
+    },
+    "include_custom_message": { "type": "boolean", "default": false },
+    "require_phone": { "type": "boolean", "default": false },
+    "require_country": { "type": "boolean", "default": false }
+  }
+}

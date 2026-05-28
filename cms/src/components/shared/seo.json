@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_shared_seo",
+  "info": {
+    "displayName": "SEO",
+    "icon": "search",
+    "description": "Per-entry SEO metadata. Used by every page-level content type."
+  },
+  "options": {},
+  "attributes": {
+    "meta_title": {
+      "type": "string",
+      "maxLength": 70
+    },
+    "meta_description": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "og_image_override": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "required": false
+    },
+    "canonical_url": {
+      "type": "string"
+    },
+    "robots": {
+      "type": "enumeration",
+      "enum": ["index,follow", "noindex,follow", "noindex,nofollow"],
+      "default": "index,follow"
+    },
+    "structured_data_type": {
+      "type": "enumeration",
+      "enum": ["none", "Organization", "Article", "Course", "Event", "FAQPage", "Person"],
+      "default": "none"
+    }
+  }
+}

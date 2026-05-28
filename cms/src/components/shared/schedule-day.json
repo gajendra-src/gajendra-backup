@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_schedule_days",
+  "info": {
+    "displayName": "Schedule Day",
+    "icon": "calendar-day",
+    "description": "Single day of a course schedule, used inside Course Details block."
+  },
+  "options": {},
+  "attributes": {
+    "day_label": {
+      "type": "string",
+      "required": true,
+      "description": "e.g. 'Day 1', 'Friday', 'Evening Session'."
+    },
+    "start_time": {
+      "type": "string",
+      "description": "Human-readable, e.g. '9:00 AM'."
+    },
+    "end_time": {
+      "type": "string",
+      "description": "Human-readable, e.g. '10:00 PM'."
+    },
+    "summary": {
+      "type": "text"
+    }
+  }
+}

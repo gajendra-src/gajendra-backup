@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_blocks_value_pillars",
+  "info": {
+    "displayName": "Value Pillars",
+    "icon": "columns",
+    "description": "3-column value-prop block. Always exactly 3 pillars."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 240
+    },
+    "pillars": {
+      "type": "component",
+      "component": "shared.pillar",
+      "repeatable": true,
+      "min": 3,
+      "max": 3,
+      "required": true
+    }
+  }
+}

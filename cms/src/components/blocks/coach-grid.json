@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_blocks_coach_grids",
+  "info": {
+    "displayName": "Coach Grid",
+    "icon": "users",
+    "description": "Grid of selected coaches. Currently used on the Coaching program detail page."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "selection_mode": {
+      "type": "enumeration",
+      "enum": ["manual", "by-specialization", "all-active"],
+      "default": "all-active",
+      "required": true
+    },
+    "coaches": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::coach.coach",
+      "description": "Used when selection_mode is 'manual'."
+    },
+    "specialization": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::tag.tag",
+      "description": "Used when selection_mode is 'by-specialization'."
+    },
+    "max_items": {
+      "type": "integer",
+      "default": 12,
+      "min": 1,
+      "max": 50
+    }
+  }
+}

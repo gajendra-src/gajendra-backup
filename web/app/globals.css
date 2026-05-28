@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------
+   Landmark Worldwide design tokens
+   ----------------------------------------------------------------------- */
+
+@theme {
+  /* Brand colours */
+  --color-brand-navy:        #1B3A6B;
+  --color-brand-navy-dark:   #102347;
+  --color-brand-navy-light:  #2D5290;
+  --color-brand-gold:        #C9A961;
+  --color-brand-gold-dark:   #A88840;
+  --color-brand-cream:       #F7F4EE;
+  --color-brand-stone:       #E8E2D4;
+  --color-brand-ink:         #1A1814;
+  --color-brand-muted:       #6B6760;
+
+  /* Typography */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans:  'Inter', -apple-system, system-ui, sans-serif;
+
+  /* Spacing scale extensions */
+  --spacing-section: 5rem;
+}
+
+:root {
+  color-scheme: light only;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #FFFFFF;
+  color: var(--color-brand-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Display headings use the serif */
+h1, h2, h3, .display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-brand-navy);
+  line-height: 1.1;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--color-brand-navy);
+}
+
+/* Utility: Landmark gold accent rule */
+.landmark-rule::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--color-brand-gold);
+  margin-bottom: 1rem;
+}
+
+/* Hover/focus visible styling for accessible interactive elements */
+:focus-visible {
+  outline: 2px solid var(--color-brand-gold);
+  outline-offset: 2px;
+}
+
+/* Smooth fade for live A/B variant flips */
+.demo-fade {
+  animation: demoFade 250ms ease-out;
+}
+@keyframes demoFade {
+  from { opacity: 0.0; transform: translateY(4px); }
+  to   { opacity: 1.0; transform: translateY(0); }
+}

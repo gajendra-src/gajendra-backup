@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_shared_wistia_videos",
+  "info": {
+    "displayName": "Wistia Video",
+    "icon": "video",
+    "description": "Wistia video reference. Account ID is sourced from global-settings."
+  },
+  "options": {},
+  "attributes": {
+    "wistia_id": {
+      "type": "string",
+      "required": true,
+      "description": "The Wistia media hashed ID (the 10-char identifier from the Wistia media URL)."
+    },
+    "poster_override": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "title": {
+      "type": "string",
+      "description": "Editorial title for the video, not necessarily the same as Wistia's title."
+    },
+    "duration_seconds": {
+      "type": "integer",
+      "description": "Optional; used for SEO structured data and accessibility messaging."
+    }
+  }
+}

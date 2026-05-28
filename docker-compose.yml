@@ -1,0 +1,35 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: landmark-growthbook-mongo
+    restart: unless-stopped
+    volumes:
+      - growthbook_mongo:/data/db
+    networks:
+      - growthbook-net
+
+  growthbook:
+    image: growthbook/growthbook:latest
+    container_name: landmark-growthbook
+    restart: unless-stopped
+    ports:
+      - "3100:3000"   # GrowthBook admin UI
+      - "3101:3100"   # GrowthBook features endpoint (frontend SDK fetches from here)
+    depends_on:
+      - mongo
+    environment:
+      MONGODB_URI: "mongodb://mongo:27017/growthbook"
+      APP_ORIGIN: "http://localhost:3100"
+      API_HOST: "http://localhost:3100"
+      NODE_ENV: "production"
+      JWT_SECRET: "demo-jwt-secret-not-for-production"
+      ENCRYPTION_KEY: "demo-encryption-key-not-for-production"
+    networks:
+      - growthbook-net
+
+volumes:
+  growthbook_mongo:
+
+networks:
+  growthbook-net:
+    driver: bridge

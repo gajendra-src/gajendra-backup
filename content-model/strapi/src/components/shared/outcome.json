@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_shared_outcomes",
+  "info": {
+    "displayName": "Outcome",
+    "icon": "check",
+    "description": "Single learning outcome bullet, used inside Program."
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "icon": {
+      "type": "string",
+      "description": "Optional icon identifier from the design system."
+    }
+  }
+}

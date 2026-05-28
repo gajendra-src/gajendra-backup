@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_blocks_expert_opinions",
+  "info": {
+    "displayName": "Expert Opinions",
+    "icon": "user-tie",
+    "description": "Third-party expert credibility. Modelled globally; observed on DE Forum page."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Expert Opinions"
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "experts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::expert-opinion.expert-opinion"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_shared_link_cards",
+  "info": {
+    "displayName": "Link Card",
+    "icon": "id-card",
+    "description": "Cross-link card used inside the Related Links block."
+  },
+  "options": {},
+  "attributes": {
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false,
+      "required": true
+    },
+    "heading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

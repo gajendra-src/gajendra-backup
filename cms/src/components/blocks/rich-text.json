@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_blocks_rich_texts",
+  "info": {
+    "displayName": "Rich Text",
+    "icon": "align-left",
+    "description": "Long-form prose escape hatch. Reach for a structured block first; only use this when nothing else fits."
+  },
+  "options": {},
+  "attributes": {
+    "body": {
+      "type": "blocks",
+      "required": true
+    },
+    "width": {
+      "type": "enumeration",
+      "enum": ["narrow", "default", "wide"],
+      "default": "default"
+    },
+    "align": {
+      "type": "enumeration",
+      "enum": ["left", "center"],
+      "default": "left"
+    }
+  }
+}

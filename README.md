@@ -1,0 +1,45 @@
+# Landmark Worldwide — Consolidation Demo
+
+Working prototype of the consolidated Landmark Worldwide regional CMS platform: a single Strapi v5 backend serving all locales, with a Next.js 15 frontend, and GrowthBook for live A/B experimentation.
+
+This demo replaces what is today 24 separate websites across 5 different CMSes (Kentico, Sitecore, WordPress, WordPress+Elementor, IMWeb) with one composable stack.
+
+## Quick start (for the demo tonight)
+
+See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the full step-by-step.
+
+```bash
+# 1. Start the experimentation platform (GrowthBook + MongoDB)
+docker compose up -d
+
+# 2. Start the CMS backend (Strapi v5, all 5 locales)
+cd cms && npm run develop
+# → Admin: http://localhost:1337/admin
+# → API:   http://localhost:1337/api
+
+# 3. Start the website (Next.js 15, all 5 locales)
+cd web && pnpm dev
+# → http://localhost:3000
+```
+
+## What's in this repo
+
+```
+landmark/
+├── content-model/         # Design docs + Strapi schema sources (the architecture artifacts)
+├── cms/                   # Strapi v5 backend — one instance, all locales, all content
+├── web/                   # Next.js 15 frontend — App Router, ISR, all locales
+├── docker-compose.yml     # GrowthBook (A/B testing) + MongoDB
+├── ARCHITECTURE.md        # The architecture story — diagrams and talking points
+├── DEMO_SCRIPT.md         # Tonight's demo flow, step by step
+├── EDITOR_WALKTHROUGH.md  # How a regional editor uses the system
+└── README.md              # This file
+```
+
+## What the demo proves
+
+- **24 sites → 1 system.** A single Strapi instance serves all 5 demo locales (US, UK, Germany, Brazil, Japan) — and scales to all 24 Landmark regional sites the same way.
+- **First-class localisation.** Every content entry has per-locale variants. Editors translate in one admin UI. Locale switching is live, instant, ISR-cached.
+- **A/B testing without CMS lock-in.** GrowthBook runs as a separate, composable layer. Experiments flip on the page in real time without redeploying code.
+- **Editor-safe composition.** Regional editors compose pages from a defined block library — never freeform HTML. Brand consistency at scale, by construction.
+- **No vendor lock-in.** Strapi is MIT-licensed. Self-hostable. Every component (GrowthBook, Next.js, Postgres) is open source. Migrate off any layer independently.

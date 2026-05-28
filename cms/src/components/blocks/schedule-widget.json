@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_blocks_schedule_widgets",
+  "info": {
+    "displayName": "Schedule Widget",
+    "icon": "calendar-alt",
+    "description": "Live program schedule sourced from the EC system. Does not cache in Strapi."
+  },
+  "options": {},
+  "attributes": {
+    "program": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::program.program",
+      "required": true
+    },
+    "heading": {
+      "type": "string",
+      "default": "Upcoming Sessions"
+    },
+    "max_results": {
+      "type": "integer",
+      "default": 10,
+      "min": 1,
+      "max": 50
+    },
+    "region_filter": {
+      "type": "string",
+      "description": "Region code (e.g. 'US-CA'). Defaults to the locale's region when empty."
+    },
+    "empty_state_message": {
+      "type": "blocks",
+      "required": true,
+      "description": "Shown when EC returns no upcoming sessions for the program/region."
+    }
+  }
+}

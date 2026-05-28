@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_blocks_course_details",
+  "info": {
+    "displayName": "Course Details",
+    "icon": "info-circle",
+    "description": "Static course logistics. For live, bookable session dates use the Schedule Widget."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Course Details"
+    },
+    "duration_text": {
+      "type": "string",
+      "required": true,
+      "description": "Human-readable, e.g. '3 days, 9am-10pm + 1 evening'."
+    },
+    "daily_schedule": {
+      "type": "component",
+      "component": "shared.schedule-day",
+      "repeatable": true
+    },
+    "prerequisites": {
+      "type": "blocks"
+    },
+    "what_to_bring": {
+      "type": "blocks"
+    },
+    "language_of_instruction": {
+      "type": "string"
+    }
+  }
+}

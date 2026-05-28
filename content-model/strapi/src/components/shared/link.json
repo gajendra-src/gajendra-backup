@@ -1,0 +1,52 @@
+{
+  "collectionName": "components_shared_links",
+  "info": {
+    "displayName": "Link",
+    "icon": "link",
+    "description": "Polymorphic link — either an internal Page/Program reference or an external URL."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "kind": {
+      "type": "enumeration",
+      "enum": ["internal-page", "internal-program", "external", "anchor", "email", "tel"],
+      "required": true,
+      "default": "internal-page"
+    },
+    "internal_page": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::page.page"
+    },
+    "internal_program": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::program.program"
+    },
+    "external_url": {
+      "type": "string"
+    },
+    "anchor_id": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "open_in_new_tab": {
+      "type": "boolean",
+      "default": false
+    },
+    "rel_nofollow": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_shared_cta_buttons",
+  "info": {
+    "displayName": "CTA Button",
+    "icon": "cursor",
+    "description": "Action button: link plus visual style."
+  },
+  "options": {},
+  "attributes": {
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false,
+      "required": true
+    },
+    "style": {
+      "type": "enumeration",
+      "enum": ["primary", "secondary", "tertiary", "text"],
+      "default": "primary",
+      "required": true
+    },
+    "size": {
+      "type": "enumeration",
+      "enum": ["sm", "md", "lg"],
+      "default": "md"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Optional icon identifier from the design system icon set."
+    },
+    "experiment_key": {
+      "type": "string",
+      "description": "Optional GrowthBook experiment key for instrumenting this CTA."
+    }
+  }
+}

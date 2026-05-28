@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_blocks_video_embeds",
+  "info": {
+    "displayName": "Video Embed",
+    "icon": "play-circle",
+    "description": "Inline Wistia video. For full-bleed backgrounds use Hero with variant: video-bg."
+  },
+  "options": {},
+  "attributes": {
+    "video": {
+      "type": "component",
+      "component": "shared.wistia-video",
+      "repeatable": false,
+      "required": true
+    },
+    "caption": {
+      "type": "text"
+    },
+    "aspect_ratio": {
+      "type": "enumeration",
+      "enum": ["16:9", "4:3", "1:1"],
+      "default": "16:9"
+    },
+    "transcript": {
+      "type": "blocks",
+      "description": "Optional transcript for accessibility and SEO."
+    }
+  }
+}

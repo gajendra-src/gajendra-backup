@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_blocks_stat_callouts",
+  "info": {
+    "displayName": "Stat Callout",
+    "icon": "chart-bar",
+    "description": "Single social-proof figure. For 94% and 3.5M graduates, set pull_from_global and pick the key."
+  },
+  "options": {},
+  "attributes": {
+    "pull_from_global": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, figure and description are sourced from global-settings."
+    },
+    "global_key": {
+      "type": "enumeration",
+      "enum": ["main", "secondary"],
+      "description": "Which global stat to pull (only meaningful when pull_from_global is true)."
+    },
+    "figure": {
+      "type": "string",
+      "maxLength": 12,
+      "description": "Required when pull_from_global is false."
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "source_note": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "link_to_source": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    }
+  }
+}

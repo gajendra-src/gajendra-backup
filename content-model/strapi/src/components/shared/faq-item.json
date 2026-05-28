@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_faq_items",
+  "info": {
+    "displayName": "FAQ Item",
+    "icon": "question-circle",
+    "description": "Single Q&A pair used inside the FAQ Accordion block."
+  },
+  "options": {},
+  "attributes": {
+    "question": {
+      "type": "string",
+      "required": true,
+      "maxLength": 240
+    },
+    "answer": {
+      "type": "blocks",
+      "required": true
+    },
+    "include_in_schema_org": {
+      "type": "boolean",
+      "default": true,
+      "description": "When true, this Q&A is included in the page's FAQPage structured data for SEO."
+    }
+  }
+}

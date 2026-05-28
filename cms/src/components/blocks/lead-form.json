@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_blocks_lead_forms",
+  "info": {
+    "displayName": "Lead Form",
+    "icon": "envelope",
+    "description": "Embedded lead-capture form. Consent text must be regionally reviewed before publish."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "subheading": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "form_config": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::lead-form-config.lead-form-config",
+      "required": true
+    },
+    "success_message": {
+      "type": "blocks",
+      "required": true
+    },
+    "consent_text": {
+      "type": "blocks",
+      "required": true,
+      "description": "GDPR/privacy consent copy. Locale-sensitive; legal review required per locale."
+    },
+    "submit_destination": {
+      "type": "enumeration",
+      "enum": ["default-esp", "hubspot", "marketo", "webhook"],
+      "default": "default-esp",
+      "required": true
+    },
+    "webhook_url": {
+      "type": "string",
+      "description": "Required when submit_destination is 'webhook'."
+    }
+  }
+}

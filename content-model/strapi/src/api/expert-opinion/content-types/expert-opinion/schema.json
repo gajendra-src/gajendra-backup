@@ -1,0 +1,65 @@
+{
+  "kind": "collectionType",
+  "collectionName": "expert_opinions",
+  "info": {
+    "singularName": "expert-opinion",
+    "pluralName": "expert-opinions",
+    "displayName": "Expert Opinion",
+    "description": "Third-party expert quote for credibility. Used by the Expert Opinions block (observed on DE Forum page)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "expert_name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120,
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    },
+    "expert_title": {
+      "type": "string",
+      "maxLength": 160,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "expert_institution": {
+      "type": "string",
+      "maxLength": 160,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "quote": {
+      "type": "text",
+      "required": true,
+      "maxLength": 800,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "credential_url": {
+      "type": "string",
+      "description": "Link to expert's published work or credential page.",
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    },
+    "expert_photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    }
+  }
+}

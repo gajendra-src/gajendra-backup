@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_shared_pillars",
+  "info": {
+    "displayName": "Pillar",
+    "icon": "layer-group",
+    "description": "Single pillar used inside the 3-pillar value-props block."
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "required": true
+    },
+    "heading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "description": {
+      "type": "text",
+      "required": true,
+      "maxLength": 240
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    }
+  }
+}

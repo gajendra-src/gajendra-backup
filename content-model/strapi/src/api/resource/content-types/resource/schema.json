@@ -1,0 +1,86 @@
+{
+  "kind": "collectionType",
+  "collectionName": "resources",
+  "info": {
+    "singularName": "resource",
+    "pluralName": "resources",
+    "displayName": "Resource",
+    "description": "Downloadable asset: PDF brochure, audio, video, or external link."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "kind": {
+      "type": "enumeration",
+      "enum": ["pdf", "audio", "video", "external-link"],
+      "required": true,
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 400,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files", "videos", "audios"],
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "external_url": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    },
+    "gated": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, downloading requires lead-form submission first.",
+      "pluginOptions": {
+        "i18n": { "localized": false }
+      }
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag"
+    }
+  }
+}

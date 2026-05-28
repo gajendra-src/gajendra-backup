@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_blocks_related_links",
+  "info": {
+    "displayName": "Related Links",
+    "icon": "bookmark",
+    "description": "Curated cross-link surface."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "display_mode": {
+      "type": "enumeration",
+      "enum": ["cards", "bullets", "inline-pills"],
+      "default": "cards",
+      "required": true
+    },
+    "links": {
+      "type": "component",
+      "component": "shared.link-card",
+      "repeatable": true,
+      "min": 2,
+      "max": 8,
+      "required": true
+    }
+  }
+}

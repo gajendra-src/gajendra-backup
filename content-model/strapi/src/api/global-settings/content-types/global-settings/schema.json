@@ -1,0 +1,86 @@
+{
+  "kind": "singleType",
+  "collectionName": "global_settings",
+  "info": {
+    "singularName": "global-settings",
+    "pluralName": "global-settings",
+    "displayName": "Global Settings",
+    "description": "Platform-wide brand constants and external service IDs. Not localized — one canonical value for the whole platform."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "brand_statistic_main_figure": {
+      "type": "string",
+      "required": true,
+      "default": "94%",
+      "description": "The headline brand statistic. Surfaced via Stat Callout blocks with pull_from_global: true, global_key: main."
+    },
+    "brand_statistic_main_description": {
+      "type": "text",
+      "required": true,
+      "description": "Descriptor copy for the main statistic. Note: this is intentionally not localized; if regions need translated wording for the descriptor, surface them as inline Stat Callouts instead."
+    },
+    "brand_statistic_secondary_figure": {
+      "type": "string",
+      "required": true,
+      "default": "3.5M+"
+    },
+    "brand_statistic_secondary_description": {
+      "type": "text",
+      "required": true
+    },
+    "brand_colours": {
+      "type": "component",
+      "component": "shared.brand-colour",
+      "repeatable": true
+    },
+    "default_og_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "required": true
+    },
+    "default_favicon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "wistia_account_id": {
+      "type": "string",
+      "description": "Wistia account/project ID shared across all video embeds."
+    },
+    "ec_api_base_url": {
+      "type": "string",
+      "description": "Base URL of the EC scheduling system API."
+    },
+    "ec_api_timeout_ms": {
+      "type": "integer",
+      "default": 4000
+    },
+    "search_provider": {
+      "type": "enumeration",
+      "enum": ["algolia", "meilisearch", "none"],
+      "default": "none"
+    },
+    "algolia_app_id": { "type": "string" },
+    "algolia_search_only_key": { "type": "string" },
+    "meilisearch_host": { "type": "string" },
+    "meilisearch_search_key": { "type": "string" },
+    "growthbook_client_key": {
+      "type": "string",
+      "description": "GrowthBook SDK key. Server-side experiments use this at the edge layer."
+    },
+    "vanto_group": {
+      "type": "component",
+      "component": "shared.vanto-credibility",
+      "repeatable": false
+    }
+  }
+}
