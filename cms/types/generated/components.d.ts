@@ -741,6 +741,7 @@ export interface SharedWistiaVideo extends Struct.ComponentSchema {
   attributes: {
     duration_seconds: Schema.Attribute.Integer;
     external_url: Schema.Attribute.String;
+    iframe_url: Schema.Attribute.String;
     poster_override: Schema.Attribute.Media<'images'>;
     title: Schema.Attribute.String;
     wistia_id: Schema.Attribute.String;

@@ -13,7 +13,11 @@
     },
     "external_url": {
       "type": "string",
-      "description": "Direct MP4/WebM URL for non-Wistia videos (e.g. when piloting before Wistia account is provisioned, or for marketing-team uploaded files)."
+      "description": "Direct MP4/WebM URL for non-Wistia videos (e.g. piloting before Wistia is provisioned, or for marketing-team direct uploads)."
+    },
+    "iframe_url": {
+      "type": "string",
+      "description": "Embed URL for player-based video providers (Vimeo / YouTube / Wistia public embed). Rendered as <iframe>. Takes precedence over external_url and wistia_id when set."
     },
     "poster_override": {
       "type": "media",
