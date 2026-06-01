@@ -1,0 +1,58 @@
+{
+  "collectionName": "components_blocks_press_archives",
+  "info": {
+    "displayName": "Press Archive",
+    "icon": "newspaper-o",
+    "description": "Paginated list of Article entries filtered by kind. Used by newsroom, press releases, in-the-news, research, and DE studies-and-articles."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "filter_by_kind": {
+      "type": "enumeration",
+      "enum": [
+        "newsroom",
+        "research",
+        "story",
+        "press-release",
+        "all"
+      ],
+      "default": "all",
+      "required": true
+    },
+    "filter_by_tag": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::tag.tag"
+    },
+    "items_per_page": {
+      "type": "integer",
+      "default": 10,
+      "min": 1,
+      "max": 50
+    },
+    "show_source_publication": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the external_publication name (relevant for newsroom kind)."
+    },
+    "show_hero_thumbnail": {
+      "type": "boolean",
+      "default": true
+    },
+    "archive_link_label": {
+      "type": "string",
+      "description": "Optional label for a 'See full archive' CTA at the bottom (e.g. when this block shows only the latest 5)."
+    },
+    "archive_link_url": {
+      "type": "string"
+    }
+  }
+}

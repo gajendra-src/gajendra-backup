@@ -34,6 +34,40 @@
     },
     "include_custom_message": { "type": "boolean", "default": false },
     "require_phone": { "type": "boolean", "default": false },
-    "require_country": { "type": "boolean", "default": false }
+    "require_country": { "type": "boolean", "default": false },
+    "include_title": { "type": "boolean", "default": false, "description": "Job title — used by B2B forms (e.g. corporate-consulting form on .com homepage)." },
+    "include_company_name": { "type": "boolean", "default": false, "description": "B2B." },
+    "include_company_industry": { "type": "boolean", "default": false, "description": "B2B." },
+    "include_employee_count": { "type": "boolean", "default": false, "description": "B2B (numeric)." },
+    "include_expected_results": { "type": "boolean", "default": false, "description": "B2B long-form textarea (e.g. 'Breakthrough Results' question on the corporate form)." },
+    "include_email_optin": { "type": "boolean", "default": false, "description": "Separate newsletter / marketing-email opt-in checkbox, distinct from DSGVO consent." },
+    "email_optin_text": { "type": "text", "description": "Wording shown next to the email-opt-in checkbox. Falls back to a default localized string when empty." },
+    "include_preferred_contact_time": { "type": "boolean", "default": false, "description": "Coaching: 'When can we reach you?' dropdown." },
+    "contact_time_options": { "type": "json", "description": "JSON array of {value, label_i18n_key} for the preferred-contact-time dropdown (e.g. early-morning / mid-morning / afternoon / evening)." },
+    "include_message_subject": { "type": "boolean", "default": false, "description": "'Reason for contacting us' dropdown on general contact forms." },
+    "subject_options": { "type": "json", "description": "JSON array of {value, label_i18n_key} for the subject dropdown." },
+    "include_preferred_method": { "type": "boolean", "default": false, "description": "Email / Phone radio for preferred contact method (general contact form)." },
+    "recaptcha_version": {
+      "type": "enumeration",
+      "enum": ["none", "v2-checkbox", "v3-invisible"],
+      "default": "v3-invisible",
+      "required": true,
+      "description": "reCAPTCHA flavour for this form. Site keys are configured in global-settings."
+    },
+    "submit_destination": {
+      "type": "enumeration",
+      "enum": ["default-from-global", "hubspot", "activecampaign", "marketo", "webhook", "in-house"],
+      "default": "default-from-global",
+      "required": true,
+      "description": "Where this form's submissions go. 'default-from-global' uses global-setting.lead_default_destination."
+    },
+    "webhook_url": {
+      "type": "string",
+      "description": "Required when submit_destination is 'webhook'."
+    },
+    "submit_action_url_override": {
+      "type": "string",
+      "description": "Optional override of the destination URL for this specific form (e.g. legacy ActiveCampaign endpoint while migration is in flight)."
+    }
   }
 }

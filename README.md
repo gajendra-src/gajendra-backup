@@ -41,14 +41,14 @@ landmark/
 ├── docker-compose.yml     # GrowthBook (A/B testing) + MongoDB
 ├── ARCHITECTURE.md        # The architecture story — diagrams and talking points
 ├── DEMO_SCRIPT.md         # Tonight's demo flow, step by step
-├── EDITOR_WALKTHROUGH.md  # How a regional editor uses the system
+├── EDITOR_WALKTHROUGH.md  # Author → auto-translate → review workflow and the role set
 └── README.md              # This file
 ```
 
 ## What the demo proves
 
 - **24 sites → 1 system.** A single Strapi instance serves all 5 demo locales (US, UK, Germany, Brazil, Japan) — and scales to all 24 Landmark regional sites the same way.
-- **First-class localisation.** Every content entry has per-locale variants. Editors translate in one admin UI. Locale switching is live, instant, ISR-cached.
+- **First-class localisation with the workflow Landmark already runs.** Global editor authors EN. The platform auto-translates to all locales as drafts (DeepL / OpenAI / Google). Translation team reviews and publishes per locale. Regional editor roles are optional, added per country where justified. One admin UI, instant ISR-cached locale switching.
 - **A/B testing without CMS lock-in.** GrowthBook runs as a separate, composable layer. Experiments flip on the page in real time without redeploying code.
-- **Editor-safe composition.** Regional editors compose pages from a defined block library — never freeform HTML. Brand consistency at scale, by construction.
+- **Editor-safe composition.** Contributors compose pages from a defined block library — never freeform HTML. Brand consistency at scale, by construction.
 - **No vendor lock-in.** Strapi is MIT-licensed. Self-hostable. Every component (GrowthBook, Next.js, Postgres) is open source. Migrate off any layer independently.

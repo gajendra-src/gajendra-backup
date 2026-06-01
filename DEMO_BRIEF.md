@@ -66,9 +66,10 @@ Click back to A.
 ### Part 5 — The editor experience (5 min)
 Switch to the Strapi admin tab.
 
-- **Content Manager → Page → Home (en)**: show the locale dropdown top-right. Switch to Deutsch — same entry, German content. "A regional editor logs in and only sees their locale."
-- **Blocks (dynamic zone)**: scroll down. "Editor composes from a defined block library. Hero, Feature Panel, Stat, Pillars, Program Grid, Testimonial Carousel, CTA. They can reorder, add, remove. They can't write freeform HTML."
-- **Global Settings (single type)**: "The 94% stat lives here. Single source of truth."
+- **Content Manager → Page → Home (en)**: show the locale dropdown top-right. Switch to Deutsch — same entry, German content. "Global editor authors EN once. The platform auto-translates to all locales as drafts. Your existing translation team reviews and publishes per locale — same workflow they already run today, instrumented."
+- **Blocks (dynamic zone)**: scroll down. "Editor composes from a defined block library. Hero, Feature Panel, Stat, Pillars, Program Grid, Testimonial Carousel, CTA. They can reorder, add, remove. They can't write freeform HTML. The translation pass only changes the words, not the structure."
+- **Roles**: call out the role set briefly. "Global Editor, Translation Reviewer (per locale), Legal Reviewer (per locale). Regional Editor is optional — provisioned per market where it's justified."
+- **Global Settings (single type)**: "The 94% stat lives here. Single source of truth, no locale variant."
 - **Optional: edit the German hero headline**, hit Save → Publish → refresh https://web-production-c1fe3.up.railway.app/de-DE — show the change is live in under a minute.
 
 ### Part 6 — Architecture (3 min)

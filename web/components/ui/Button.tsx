@@ -6,13 +6,19 @@ type ButtonProps = {
   children: ReactNode;
   variant?: "primary" | "secondary" | "tertiary" | "text";
   size?: "sm" | "md" | "lg";
+  shape?: "pill" | "square";
   external?: boolean;
   className?: string;
   experimentKey?: string;
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center font-bold tracking-wide transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold rounded-full";
+  "inline-flex items-center justify-center font-bold tracking-wide transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
+
+const shapeClasses: Record<NonNullable<ButtonProps["shape"]>, string> = {
+  pill: "rounded-full",
+  square: "rounded-none",
+};
 
 const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
   sm: "px-5 py-2 text-sm",
@@ -21,13 +27,13 @@ const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
 };
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  // Primary = Landmark green pill, white text → peacock on hover
+  // Primary = Landmark green, white text → peacock on hover
   primary:
     "bg-brand-gold text-white hover:bg-brand-navy hover:text-white",
-  // Secondary = white pill, green border + text → peacock border/text on hover
+  // Secondary = white, green border + text → peacock border/text on hover
   secondary:
     "bg-white text-brand-gold border-2 border-brand-gold hover:bg-brand-navy hover:border-brand-navy hover:text-white",
-  // Tertiary = same as secondary but inverted (used on green/dark backgrounds where we want a white pill)
+  // Tertiary = white on green/dark backgrounds
   tertiary:
     "bg-white text-brand-gold hover:bg-brand-navy hover:text-white",
   // Text = inline-ish link
@@ -40,11 +46,13 @@ export function Button({
   children,
   variant = "primary",
   size = "md",
+  shape = "pill",
   external,
   className = "",
   experimentKey,
 }: ButtonProps) {
-  const cls = `${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${className}`;
+  const shapeCls = variant === "text" ? "" : shapeClasses[shape];
+  const cls = `${baseClasses} ${shapeCls} ${sizeClasses[size]} ${variantClasses[variant]} ${className}`;
   const dataAttrs = experimentKey ? { "data-experiment-key": experimentKey } : {};
 
   if (external) {

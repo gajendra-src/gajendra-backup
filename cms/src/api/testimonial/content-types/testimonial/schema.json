@@ -54,6 +54,14 @@
         "i18n": { "localized": false }
       }
     },
+    "video": {
+      "type": "component",
+      "component": "shared.wistia-video",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
     "program": {
       "type": "relation",
       "relation": "manyToOne",

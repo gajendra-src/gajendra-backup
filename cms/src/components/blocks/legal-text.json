@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_blocks_legal_texts",
+  "info": {
+    "displayName": "Legal Text",
+    "icon": "balance-scale",
+    "description": "Renders long-form Legal Content body (terms, privacy, cookie policy). Reads from a Legal Content entry."
+  },
+  "options": {},
+  "attributes": {
+    "legal_content": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::legal-content.legal-content",
+      "required": true
+    },
+    "show_effective_date": {
+      "type": "boolean",
+      "default": true
+    },
+    "show_legal_owner": {
+      "type": "boolean",
+      "default": false,
+      "description": "Public display of the legal owner is usually not desired; default false."
+    },
+    "render_anchored_sections": {
+      "type": "boolean",
+      "default": true,
+      "description": "Auto-generate anchor IDs for h2/h3 inside the body so individual clauses are linkable."
+    }
+  }
+}

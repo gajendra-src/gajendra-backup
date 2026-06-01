@@ -1,0 +1,20 @@
+[
+  {
+    "source": "/Home",
+    "destination": "/",
+    "permanent": true,
+    "comment": "Kentico /Home alias canonicalizes to /."
+  },
+  {
+    "source": "/contactusoffices",
+    "destination": "/contactus",
+    "permanent": true,
+    "comment": "Broken offices page (Angular hook). Per stakeholder Q8: 301 to /contactus until centers directory is built."
+  },
+  {
+    "source": "/Home/:rest*",
+    "destination": "/:rest*",
+    "permanent": true,
+    "comment": "Defensive catch for any /Home/... shaped legacy URL."
+  }
+]

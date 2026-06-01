@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_blocks_syllabus_accordions",
+  "info": {
+    "displayName": "Syllabus Accordion",
+    "icon": "list-alt",
+    "description": "Course syllabus broken into days, each day containing ordered segments. Used by the Forum syllabus and the DE Forum's inline syllabus."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 320
+    },
+    "days": {
+      "type": "component",
+      "component": "shared.syllabus-day",
+      "repeatable": true,
+      "min": 1,
+      "max": 7,
+      "required": true
+    },
+    "default_expanded": {
+      "type": "enumeration",
+      "enum": [
+        "none",
+        "first",
+        "all"
+      ],
+      "default": "first",
+      "required": true
+    }
+  }
+}

@@ -29,17 +29,7 @@
     "consent_text": {
       "type": "blocks",
       "required": true,
-      "description": "GDPR/privacy consent copy. Locale-sensitive; legal review required per locale."
-    },
-    "submit_destination": {
-      "type": "enumeration",
-      "enum": ["default-esp", "hubspot", "marketo", "webhook"],
-      "default": "default-esp",
-      "required": true
-    },
-    "webhook_url": {
-      "type": "string",
-      "description": "Required when submit_destination is 'webhook'."
+      "description": "GDPR/privacy consent copy. Locale-sensitive; legal review required per locale. Stays on the block (not the config) to allow page-specific copy."
     }
   }
 }

@@ -101,7 +101,20 @@
         "blocks.schedule-widget",
         "blocks.faq-accordion",
         "blocks.expert-opinions",
-        "blocks.feature-panel"
+        "blocks.feature-panel",
+        "blocks.benefit-grid",
+        "blocks.syllabus-accordion",
+        "blocks.press-archive",
+        "blocks.seminar-catalog",
+        "blocks.legal-text",
+        "blocks.impressum",
+        "blocks.subscription-features",
+        "blocks.b2b-marquee",
+        "blocks.section-card-grid",
+        "blocks.course-summary",
+        "blocks.faculty-grid",
+        "blocks.question-callout",
+        "blocks.office-locator"
       ],
       "pluginOptions": {
         "i18n": {

@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_blocks_section_card_grids",
+  "info": {
+    "displayName": "Section Card Grid",
+    "icon": "grid",
+    "description": "Grid of image cards linking to child pages or external destinations. Used on hub pages like /about-us and /advanced-programs."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 400
+    },
+    "cards": {
+      "type": "component",
+      "component": "shared.link-card",
+      "repeatable": true,
+      "required": true
+    }
+  }
+}

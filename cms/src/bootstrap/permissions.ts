@@ -14,6 +14,12 @@ const PUBLIC_READ_TYPES = [
   'api::lead-form-config.lead-form-config',
   'api::global-setting.global-setting',
   'api::site-navigation.site-navigation',
+  'api::impressum.impressum',
+  'api::seminar-instance.seminar-instance',
+  'api::leader.leader',
+  'api::office.office',
+  // NOTE: api::consent-record.consent-record is deliberately NOT public.
+  // Consent records contain PII-adjacent data (IP hashes, UA, etc.) — admin/service-account only.
 ];
 
 const READ_ACTIONS = ['find', 'findOne'];

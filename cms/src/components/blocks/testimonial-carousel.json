@@ -17,6 +17,13 @@
       "default": "auto-featured",
       "required": true
     },
+    "display_mode": {
+      "type": "enumeration",
+      "enum": ["carousel", "grid"],
+      "default": "carousel",
+      "required": true,
+      "description": "Carousel: rotating cards (default). Grid: static grid layout — used by /about-us/what-people-say 'More Graduate Stories'."
+    },
     "testimonials": {
       "type": "relation",
       "relation": "oneToMany",

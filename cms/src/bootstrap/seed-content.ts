@@ -478,16 +478,33 @@ export const homepageContent: Record<Locale, {
 }> = {
   'en': {
     title: 'Home',
-    hero_eyebrow: 'Since 1991 · 3.5 million graduates · 90+ countries',
-    hero_headline: 'Create the future you didn\'t think was possible',
-    hero_subheading: 'For over thirty years, Landmark\'s programs have provided people with extraordinary results in their relationships, work, and quality of life.',
-    hero_primary_cta: 'Explore The Landmark Forum',
+    // Hero matches live landmarkworldwide.com — large white uppercase H1
+    // ("FREEDOM & PEACE OF MIND") centered over the hero video; no eyebrow
+    // or subhead on the homepage.
+    hero_eyebrow: '',
+    hero_headline: 'Freedom & Peace of Mind',
+    hero_subheading: '',
+    hero_primary_cta: 'Discover The Forum',
     hero_secondary_cta: 'Free Introduction',
-    pillars_heading: 'Why Landmark',
+    // pillars_heading deliberately blank — live landmarkworldwide.com shows
+    // the 3 cards directly with no heading above them.
+    pillars_heading: '',
     pillars: [
-      { heading: 'A Global Leader',  description: 'Three and a half million graduates across 90+ countries — the most widely-attended personal development program in the world.' },
-      { heading: 'A Distinct Methodology', description: 'A rigorous, dialogue-based approach. Not theory, not therapy — direct, immediately applicable transformation.' },
-      { heading: 'Individualised Impact',  description: 'Results are personal. Whatever matters most to you — relationships, career, creative work — becomes the territory of the work.' },
+      {
+        heading: 'Global Leader',
+        description:
+          'Landmark is an internationally recognized personal and professional growth, training, and development company with a community of more than 3.5 million graduates.',
+      },
+      {
+        heading: 'Leading-Edge Methodology',
+        description:
+          "Landmark's industry-leading approach enables people to both produce extraordinary results and enhance the quality of their lives through Landmark's proprietary technology.",
+      },
+      {
+        heading: 'Individualized Impact',
+        description:
+          'Designed to make a unique difference for each participant, independent surveys show "<em>94% of participants agree The Forum made a profound and lasting difference in their lives.</em>"',
+      },
     ],
     programs_heading: 'Our Programs',
     programs_intro: 'A structured curriculum that meets you where you are and takes you further than you knew was possible.',

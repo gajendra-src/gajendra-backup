@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_syllabus_segments",
+  "info": {
+    "displayName": "Syllabus Segment",
+    "icon": "list-ol",
+    "description": "One topic within a syllabus day (e.g. 'II. Already Always Listening')."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "maxLength": 12,
+      "description": "Optional ordinal label, e.g. 'I.', 'II.', '1.'."
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "blocks",
+      "required": true
+    }
+  }
+}

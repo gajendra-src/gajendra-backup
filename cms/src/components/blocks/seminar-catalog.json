@@ -1,0 +1,51 @@
+{
+  "collectionName": "components_blocks_seminar_catalogs",
+  "info": {
+    "displayName": "Seminar Catalog",
+    "icon": "calendar-check-o",
+    "description": "Paginated grid of Seminar Instance entries under a parent program. Used by Evening Seminars and Master Class Series."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "parent_program": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::program.program",
+      "required": true
+    },
+    "filter_by_kind": {
+      "type": "enumeration",
+      "enum": [
+        "evening-seminar",
+        "master-class",
+        "all"
+      ],
+      "default": "all",
+      "required": true
+    },
+    "items_per_page": {
+      "type": "integer",
+      "default": 9,
+      "min": 1,
+      "max": 50
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "grid-3",
+        "grid-2",
+        "list"
+      ],
+      "default": "grid-3",
+      "required": true
+    }
+  }
+}

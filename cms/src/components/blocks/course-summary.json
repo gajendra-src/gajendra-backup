@@ -1,0 +1,52 @@
+{
+  "collectionName": "components_blocks_course_summaries",
+  "info": {
+    "displayName": "Course Summary",
+    "icon": "graduation-cap",
+    "description": "Pattern repeated across Advanced Programs subpages: heading + body intro + bulleted outcomes + schedule/leaders/additional-info blocks."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "body": {
+      "type": "blocks",
+      "description": "Intro paragraphs describing the course."
+    },
+    "outcomes_heading": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Optional heading above the outcomes list (e.g. 'You will:')."
+    },
+    "outcomes": {
+      "type": "json",
+      "description": "Array of bullet strings (each becomes a list item)."
+    },
+    "schedule_heading": {
+      "type": "string",
+      "maxLength": 120,
+      "default": "Course Schedule"
+    },
+    "schedule_text": {
+      "type": "blocks",
+      "description": "Course-schedule paragraphs."
+    },
+    "leaders_heading": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "leaders_text": {
+      "type": "blocks"
+    },
+    "additional_info_heading": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "additional_info_text": {
+      "type": "blocks"
+    }
+  }
+}

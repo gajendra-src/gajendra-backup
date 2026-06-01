@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_shared_syllabus_days",
+  "info": {
+    "displayName": "Syllabus Day",
+    "icon": "calendar-day",
+    "description": "One day of a course syllabus. Holds an ordered list of segments."
+  },
+  "options": {},
+  "attributes": {
+    "day_label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80,
+      "description": "e.g. 'Day 1', 'Zweiter Tag', 'Closing Evening'."
+    },
+    "summary": {
+      "type": "text",
+      "maxLength": 320
+    },
+    "segments": {
+      "type": "component",
+      "component": "shared.syllabus-segment",
+      "repeatable": true,
+      "min": 1,
+      "max": 12,
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_blocks_impressums",
+  "info": {
+    "displayName": "Impressum",
+    "icon": "info-circle",
+    "description": "Renders structured legal-entity disclosure from an Impressum entry. Required for DE TMG §5/§55 compliance."
+  },
+  "options": {},
+  "attributes": {
+    "impressum": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::impressum.impressum",
+      "required": true
+    },
+    "heading_override": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Optional heading override (defaults to 'Impressum' / 'Imprint' per locale)."
+    },
+    "show_effective_date": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

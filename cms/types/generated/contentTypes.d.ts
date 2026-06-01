@@ -457,6 +457,15 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    attachments: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::resource.resource'
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     author_name: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -608,6 +617,16 @@ export interface ApiCenterCenter extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    delivery_mode: Schema.Attribute.Enumeration<
+      ['physical', 'online', 'hybrid']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<'physical'>;
     directions_note: Schema.Attribute.Text &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -785,6 +804,123 @@ export interface ApiCoachCoach extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiConsentRecordConsentRecord
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'consent_records';
+  info: {
+    description: 'DSGVO audit record of every form-consent capture or cookie-banner change. Append-only \u2014 entries must not be edited or deleted after creation.';
+    displayName: 'Consent Record';
+    pluralName: 'consent-records';
+    singularName: 'consent-record';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: false;
+    };
+  };
+  attributes: {
+    captured_at: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    consent_text_snapshot: Schema.Attribute.Text & Schema.Attribute.Required;
+    consent_text_version: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    fields_submitted_keys: Schema.Attribute.JSON;
+    form_id: Schema.Attribute.String;
+    forwarded_successfully: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    ip_hash: Schema.Attribute.String & Schema.Attribute.Required;
+    kind: Schema.Attribute.Enumeration<
+      [
+        'form-submission',
+        'cookie-consent-grant',
+        'cookie-consent-revoke',
+        'cookie-consent-change',
+      ]
+    > &
+      Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::consent-record.consent-record'
+    > &
+      Schema.Attribute.Private;
+    page_url: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    recipient_endpoint: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    user_agent_family: Schema.Attribute.String;
+  };
+}
+
+export interface ApiContentVersionContentVersion
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'content_versions';
+  info: {
+    description: 'Snapshot of a content entry at a point in time. Written by the global version-history lifecycle hook on every create/update/delete. Used by the admin Content History panel and the restore endpoint.';
+    displayName: 'Content Version';
+    pluralName: 'content-versions';
+    singularName: 'content-version';
+  };
+  options: {
+    comment: "Internal only. Not localized \u2014 entity_locale carries the source entry's locale.";
+    draftAndPublish: false;
+  };
+  attributes: {
+    changed_by_email: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    changed_by_id: Schema.Attribute.Integer;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    entity_document_id: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    entity_locale: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 12;
+      }>;
+    entity_status: Schema.Attribute.Enumeration<['draft', 'published']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'draft'>;
+    entity_uid: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::content-version.content-version'
+    > &
+      Schema.Attribute.Private;
+    operation: Schema.Attribute.Enumeration<
+      ['create', 'update', 'publish', 'unpublish', 'delete']
+    > &
+      Schema.Attribute.Required;
+    promoted_to_published_at: Schema.Attribute.DateTime;
+    publishedAt: Schema.Attribute.DateTime;
+    snapshot: Schema.Attribute.JSON & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    version_label: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+  };
+}
+
 export interface ApiExpertOpinionExpertOpinion
   extends Struct.CollectionTypeSchema {
   collectionName: 'expert_opinions';
@@ -885,6 +1021,7 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     };
   };
   attributes: {
+    activecampaign_account_url: Schema.Attribute.String;
     algolia_app_id: Schema.Attribute.String;
     algolia_search_only_key: Schema.Attribute.String;
     brand_colours: Schema.Attribute.Component<'shared.brand-colour', true>;
@@ -898,9 +1035,29 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     brand_statistic_secondary_figure: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'3.5M+'>;
+    consent_vendor: Schema.Attribute.Enumeration<
+      ['none', 'cookiebot', 'usercentrics', 'in-house']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'none'>;
+    consent_vendor_account_id: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    datadog_application_id: Schema.Attribute.String;
+    datadog_client_token: Schema.Attribute.String;
+    datadog_enabled: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    datadog_session_replay_enabled: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    datadog_site: Schema.Attribute.Enumeration<
+      [
+        'us1.datadoghq.com',
+        'us3.datadoghq.com',
+        'us5.datadoghq.com',
+        'eu1.datadoghq.com',
+      ]
+    >;
     default_favicon: Schema.Attribute.Media<'images'>;
     default_og_image: Schema.Attribute.Media<'images'> &
       Schema.Attribute.Required;
@@ -908,6 +1065,12 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     ec_api_timeout_ms: Schema.Attribute.Integer &
       Schema.Attribute.DefaultTo<4000>;
     growthbook_client_key: Schema.Attribute.String;
+    gtm_container_id_default: Schema.Attribute.String;
+    gtm_container_id_per_locale: Schema.Attribute.JSON;
+    hubspot_portal_id: Schema.Attribute.String;
+    lead_default_destination: Schema.Attribute.Enumeration<
+      ['hubspot', 'activecampaign', 'webhook', 'in-house']
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -917,6 +1080,9 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
     meilisearch_host: Schema.Attribute.String;
     meilisearch_search_key: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    recaptcha_v2_site_key: Schema.Attribute.String;
+    recaptcha_v3_secret_key: Schema.Attribute.String & Schema.Attribute.Private;
+    recaptcha_v3_site_key: Schema.Attribute.String;
     search_provider: Schema.Attribute.Enumeration<
       ['algolia', 'meilisearch', 'none']
     > &
@@ -926,6 +1092,150 @@ export interface ApiGlobalSettingGlobalSetting extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     vanto_group: Schema.Attribute.Component<'shared.vanto-credibility', false>;
     wistia_account_id: Schema.Attribute.String;
+  };
+}
+
+export interface ApiImpressumImpressum extends Struct.CollectionTypeSchema {
+  collectionName: 'impressums';
+  info: {
+    description: 'German TMG \u00A75 / \u00A755 legal disclosure. Per-locale entries with no fallback. Required for DE (and other German-speaking) locales.';
+    displayName: 'Impressum';
+    pluralName: 'impressums';
+    singularName: 'impressum';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    additional_disclosure: Schema.Attribute.Blocks &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    city: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    commercial_register_court: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    commercial_register_number: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    country_code: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    effective_date: Schema.Attribute.Date &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    email: Schema.Attribute.Email &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    legal_entity_name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    legal_owner: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::impressum.impressum'
+    >;
+    managing_directors: Schema.Attribute.JSON &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    phone: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    postal_code: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    responsible_for_content: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    slug: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    street_address_line_1: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    street_address_line_2: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    vat_id: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
   };
 }
 
@@ -947,20 +1257,39 @@ export interface ApiLeadFormConfigLeadFormConfig
     };
   };
   attributes: {
+    contact_time_options: Schema.Attribute.JSON;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    email_optin_text: Schema.Attribute.Text;
+    include_company_industry: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    include_company_name: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     include_country: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     include_custom_message: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     include_email: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    include_email_optin: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    include_employee_count: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    include_expected_results: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     include_interests: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<true>;
+    include_message_subject: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     include_name: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     include_phone: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    include_preferred_contact_time: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    include_preferred_method: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     include_timezone: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
+    include_title: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     interest_options: Schema.Attribute.JSON;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -972,9 +1301,112 @@ export interface ApiLeadFormConfigLeadFormConfig
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
     publishedAt: Schema.Attribute.DateTime;
+    recaptcha_version: Schema.Attribute.Enumeration<
+      ['none', 'v2-checkbox', 'v3-invisible']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'v3-invisible'>;
     require_country: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     require_phone: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    subject_options: Schema.Attribute.JSON;
+    submit_action_url_override: Schema.Attribute.String;
+    submit_destination: Schema.Attribute.Enumeration<
+      [
+        'default-from-global',
+        'hubspot',
+        'activecampaign',
+        'marketo',
+        'webhook',
+        'in-house',
+      ]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'default-from-global'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    webhook_url: Schema.Attribute.String;
+  };
+}
+
+export interface ApiLeaderLeader extends Struct.CollectionTypeSchema {
+  collectionName: 'leaders';
+  info: {
+    description: 'Forum / Advanced Course faculty member. Distinct from Coach (which is the personal-coaching team).';
+    displayName: 'Leader';
+    pluralName: 'leaders';
+    singularName: 'leader';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    active: Schema.Attribute.Boolean &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<true>;
+    bio: Schema.Attribute.Blocks &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::leader.leader'>;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    photo: Schema.Attribute.Media<'images'> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    sort_order: Schema.Attribute.Integer &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<100>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1083,6 +1515,122 @@ export interface ApiLegalContentLegalContent
   };
 }
 
+export interface ApiOfficeOffice extends Struct.CollectionTypeSchema {
+  collectionName: 'offices';
+  info: {
+    description: 'Landmark office / point of contact. Grouped by region on /contactusoffices.';
+    displayName: 'Office';
+    pluralName: 'offices';
+    singularName: 'office';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    active: Schema.Attribute.Boolean &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<true>;
+    address: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    country: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::office.office'>;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    phone: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    region: Schema.Attribute.Enumeration<
+      [
+        'north-america',
+        'south-america',
+        'europe',
+        'asia-pacific',
+        'africa',
+        'middle-east',
+      ]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    slug: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    sort_order: Schema.Attribute.Integer &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<100>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    website_url: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 300;
+      }>;
+  };
+}
+
 export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
@@ -1118,6 +1666,19 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'blocks.faq-accordion',
         'blocks.expert-opinions',
         'blocks.feature-panel',
+        'blocks.benefit-grid',
+        'blocks.syllabus-accordion',
+        'blocks.press-archive',
+        'blocks.seminar-catalog',
+        'blocks.legal-text',
+        'blocks.impressum',
+        'blocks.subscription-features',
+        'blocks.b2b-marquee',
+        'blocks.section-card-grid',
+        'blocks.course-summary',
+        'blocks.faculty-grid',
+        'blocks.question-callout',
+        'blocks.office-locator',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -1218,6 +1779,12 @@ export interface ApiProgramProgram extends Struct.CollectionTypeSchema {
         'blocks.schedule-widget',
         'blocks.faq-accordion',
         'blocks.expert-opinions',
+        'blocks.benefit-grid',
+        'blocks.syllabus-accordion',
+        'blocks.seminar-catalog',
+        'blocks.lead-form',
+        'blocks.feature-panel',
+        'blocks.b2b-marquee',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -1279,6 +1846,13 @@ export interface ApiProgramProgram extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    is_hub: Schema.Attribute.Boolean &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<false>;
     lead_form_config: Schema.Attribute.Relation<
       'manyToOne',
       'api::lead-form-config.lead-form-config'
@@ -1459,6 +2033,112 @@ export interface ApiResourceResource extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiSeminarInstanceSeminarInstance
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'seminar_instances';
+  info: {
+    description: "Individual evening seminar or master class \u2014 a single item within a parent Program's seminar catalog. Each instance is its own page.";
+    displayName: 'Seminar Instance';
+    pluralName: 'seminar-instances';
+    singularName: 'seminar-instance';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Blocks &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    hero_image: Schema.Attribute.Media<'images'> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    kind: Schema.Attribute.Enumeration<['evening-seminar', 'master-class']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::seminar-instance.seminar-instance'
+    >;
+    parent_program: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::program.program'
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    session_count: Schema.Attribute.Integer &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    slug: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    summary: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 320;
+      }>;
+    theme_tags: Schema.Attribute.Relation<'manyToMany', 'api::tag.tag'> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }> &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 200;
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiSiteNavigationSiteNavigation
   extends Struct.SingleTypeSchema {
   collectionName: 'site_navigations';
@@ -1477,6 +2157,12 @@ export interface ApiSiteNavigationSiteNavigation
     };
   };
   attributes: {
+    also_of_interest: Schema.Attribute.JSON &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     copyright_text: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1709,6 +2395,12 @@ export interface ApiTestimonialTestimonial extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    video: Schema.Attribute.Component<'shared.wistia-video', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
   };
 }
 
@@ -2226,13 +2918,19 @@ declare module '@strapi/strapi' {
       'api::article.article': ApiArticleArticle;
       'api::center.center': ApiCenterCenter;
       'api::coach.coach': ApiCoachCoach;
+      'api::consent-record.consent-record': ApiConsentRecordConsentRecord;
+      'api::content-version.content-version': ApiContentVersionContentVersion;
       'api::expert-opinion.expert-opinion': ApiExpertOpinionExpertOpinion;
       'api::global-setting.global-setting': ApiGlobalSettingGlobalSetting;
+      'api::impressum.impressum': ApiImpressumImpressum;
       'api::lead-form-config.lead-form-config': ApiLeadFormConfigLeadFormConfig;
+      'api::leader.leader': ApiLeaderLeader;
       'api::legal-content.legal-content': ApiLegalContentLegalContent;
+      'api::office.office': ApiOfficeOffice;
       'api::page.page': ApiPagePage;
       'api::program.program': ApiProgramProgram;
       'api::resource.resource': ApiResourceResource;
+      'api::seminar-instance.seminar-instance': ApiSeminarInstanceSeminarInstance;
       'api::site-navigation.site-navigation': ApiSiteNavigationSiteNavigation;
       'api::tag.tag': ApiTagTag;
       'api::testimonial.testimonial': ApiTestimonialTestimonial;

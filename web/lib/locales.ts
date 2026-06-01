@@ -15,6 +15,39 @@ export const DEFAULT_LOCALE: Locale = "en";
 
 export const LOCALE_CODES: Locale[] = LOCALES.map(l => l.code as Locale);
 
+// Maps the URL-friendly prefix segment to the full Strapi locale code.
+// `en` is the default and has NO URL prefix (per single-domain decision 2026-05-30).
+// Every other locale lives under its short prefix:
+//   /de/...    → de-DE
+//   /en-gb/... → en-GB
+//   /pt-br/... → pt-BR
+//   /ja/...    → ja-JP
+// Add new entries here as more regional sites fold into the consolidated domain.
+export const URL_PREFIX_TO_LOCALE: Record<string, Locale> = {
+  "de":    "de-DE",
+  "en-gb": "en-GB",
+  "pt-br": "pt-BR",
+  "ja":    "ja-JP",
+};
+
+// Inverse: full locale code → URL prefix (empty string for the default locale).
+export const LOCALE_TO_URL_PREFIX: Record<Locale, string> = {
+  "en":    "",
+  "de-DE": "de",
+  "en-GB": "en-gb",
+  "pt-BR": "pt-br",
+  "ja-JP": "ja",
+};
+
+export function urlPrefixForLocale(locale: Locale): string {
+  return LOCALE_TO_URL_PREFIX[locale] ?? "";
+}
+
+export function localeFromUrlPrefix(prefix: string | undefined): Locale | null {
+  if (!prefix) return null;
+  return URL_PREFIX_TO_LOCALE[prefix.toLowerCase()] ?? null;
+}
+
 export function isLocale(value: string): value is Locale {
   return (LOCALE_CODES as string[]).includes(value);
 }

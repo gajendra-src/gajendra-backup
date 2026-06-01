@@ -6,14 +6,23 @@ import type { Locale } from "@/lib/locales";
 type CtaBlock = Extract<PageBlock, { __component: "blocks.cta-group" }>;
 
 export function CtaGroup({ block, locale }: { block: CtaBlock; locale: Locale }) {
-  const onDark = block.background_style === "accent" || block.background_style === "violet" || block.background_style === "default";
+  const onDark =
+    block.background_style === "accent" ||
+    block.background_style === "violet" ||
+    block.background_style === "dust-purple" ||
+    block.background_style === "navy" ||
+    block.background_style === "default";
 
   const bg =
     block.background_style === "accent"
       ? "bg-brand-gold"
       : block.background_style === "violet"
       ? "bg-[#695BAE]"
+      : block.background_style === "dust-purple"
+      ? "bg-[#a89dc8]"
       : block.background_style === "muted"
+      ? "bg-brand-cream"
+      : block.background_style === "limestone"
       ? "bg-brand-cream"
       : "bg-brand-navy";
 

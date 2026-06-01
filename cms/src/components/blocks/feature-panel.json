@@ -16,8 +16,7 @@
     "image": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"],
-      "required": true
+      "allowedTypes": ["images"]
     },
     "image_position": {
       "type": "enumeration",

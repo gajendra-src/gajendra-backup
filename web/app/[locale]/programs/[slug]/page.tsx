@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { CoachGrid } from "@/components/blocks/CoachGrid";
-import { BlockRenderer } from "@/components/blocks/BlockRenderer";
+import { PageShell } from "@/components/layout/PageShell";
 import { getProgram, getGlobalSettings, mediaUrl } from "@/lib/strapi";
 import { isLocale, type Locale } from "@/lib/locales";
 
@@ -28,7 +28,7 @@ export default async function ProgramPage({
   const description = (prog.description as { children: { text?: string }[] }[]) ?? [];
 
   return (
-    <div>
+    <PageShell locale={locale}>
       {/* Hero */}
       <section className="relative bg-brand-navy text-white overflow-hidden">
         {hero && (
@@ -127,7 +127,7 @@ export default async function ProgramPage({
 
       {/* Additional blocks if any */}
       {/* additional_blocks would render here via BlockRenderer when populated */}
-    </div>
+    </PageShell>
   );
 }
 

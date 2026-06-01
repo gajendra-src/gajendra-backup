@@ -46,6 +46,18 @@
         }
       }
     },
+    "delivery_mode": {
+      "type": "enumeration",
+      "enum": ["physical", "online", "hybrid"],
+      "required": true,
+      "default": "physical",
+      "description": "Physical: in-person programs at this center. Online: legal entity (Impressum) or virtual-only sessions (e.g. DE Zoom-only). Hybrid: mix.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "address_line_1": {
       "type": "string",
       "required": true,

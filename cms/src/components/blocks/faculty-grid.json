@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_blocks_faculty_grids",
+  "info": {
+    "displayName": "Faculty Grid",
+    "icon": "users",
+    "description": "Grid of Forum / Advanced Course leaders. Mirrors coach-grid but for faculty, sourced from api::leader."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 400
+    },
+    "selection_mode": {
+      "type": "enumeration",
+      "enum": ["manual", "all-active"],
+      "default": "all-active",
+      "required": true
+    },
+    "leaders": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::leader.leader",
+      "description": "Used when selection_mode is 'manual'."
+    },
+    "max_items": {
+      "type": "integer",
+      "default": 24,
+      "min": 1,
+      "max": 100
+    }
+  }
+}

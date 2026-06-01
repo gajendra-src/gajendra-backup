@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "consent_records",
+  "info": {
+    "singularName": "consent-record",
+    "pluralName": "consent-records",
+    "displayName": "Consent Record",
+    "description": "DSGVO audit record of every form-consent capture or cookie-banner change. Append-only — entries must not be edited or deleted after creation."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "captured_at": {
+      "type": "datetime",
+      "required": true
+    },
+    "kind": {
+      "type": "enumeration",
+      "enum": [
+        "form-submission",
+        "cookie-consent-grant",
+        "cookie-consent-revoke",
+        "cookie-consent-change"
+      ],
+      "required": true
+    },
+    "ip_hash": {
+      "type": "string",
+      "required": true,
+      "description": "SHA-256 hash of the IP address (not the IP itself — DSGVO data minimization)."
+    },
+    "locale": {
+      "type": "string",
+      "required": true,
+      "description": "Locale at time of capture (e.g. 'en', 'de-DE')."
+    },
+    "form_id": {
+      "type": "string",
+      "description": "Required when kind is 'form-submission'. The lead-form-config name (e.g. 'forum-info-request')."
+    },
+    "consent_text_version": {
+      "type": "string",
+      "required": true,
+      "description": "Hash/version identifier of the consent text shown at capture time."
+    },
+    "consent_text_snapshot": {
+      "type": "text",
+      "required": true,
+      "description": "Verbatim snapshot of the consent text the user saw at capture. Cannot rely on the live legal-content entry since it may have changed since."
+    },
+    "fields_submitted_keys": {
+      "type": "json",
+      "description": "JSON array of field names submitted (no values, for data minimization). E.g. ['firstname', 'lastname', 'email', 'phone', 'interests']."
+    },
+    "recipient_endpoint": {
+      "type": "string",
+      "required": true,
+      "description": "Destination the data was forwarded to (e.g. 'hubspot', 'activecampaign', 'webhook:https://...')."
+    },
+    "forwarded_successfully": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "user_agent_family": {
+      "type": "string",
+      "description": "UA family only (e.g. 'Chrome', 'Safari') — not full UA, for data minimization."
+    },
+    "page_url": {
+      "type": "string",
+      "description": "URL where capture happened."
+    }
+  }
+}

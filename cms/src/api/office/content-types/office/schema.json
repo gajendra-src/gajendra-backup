@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "offices",
+  "info": {
+    "singularName": "office",
+    "pluralName": "offices",
+    "displayName": "Office",
+    "description": "Landmark office / point of contact. Grouped by region on /contactusoffices."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200,
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "region": {
+      "type": "enumeration",
+      "enum": [
+        "north-america",
+        "south-america",
+        "europe",
+        "asia-pacific",
+        "africa",
+        "middle-east"
+      ],
+      "required": true,
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "country": {
+      "type": "string",
+      "maxLength": 80,
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "address": {
+      "type": "text",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "phone": {
+      "type": "string",
+      "maxLength": 60,
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "email": {
+      "type": "email",
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "website_url": {
+      "type": "string",
+      "maxLength": 300,
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "sort_order": {
+      "type": "integer",
+      "default": 100,
+      "pluginOptions": { "i18n": { "localized": false } }
+    }
+  }
+}

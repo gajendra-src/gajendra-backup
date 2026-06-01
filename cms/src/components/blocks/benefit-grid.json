@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_blocks_benefit_grids",
+  "info": {
+    "displayName": "Benefit Grid",
+    "icon": "star",
+    "description": "Grid of 2-12 benefit cards, each with icon + heading + body. Reach for this when Value Pillars (locked at 3) isn't right."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "intro": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "grid-3",
+        "grid-2",
+        "grid-4"
+      ],
+      "default": "grid-3",
+      "required": true
+    },
+    "benefits": {
+      "type": "component",
+      "component": "shared.pillar",
+      "repeatable": true,
+      "min": 2,
+      "max": 12,
+      "required": true
+    }
+  }
+}

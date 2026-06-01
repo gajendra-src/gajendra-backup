@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_blocks_question_callouts",
+  "info": {
+    "displayName": "Question Callout",
+    "icon": "question-circle",
+    "description": "Rhetorical question band: prominent question heading + supporting body. Used on /personal-coaching-program."
+  },
+  "options": {},
+  "attributes": {
+    "question": {
+      "type": "string",
+      "required": true,
+      "maxLength": 240
+    },
+    "body": {
+      "type": "blocks",
+      "description": "Supporting paragraph(s) under the question."
+    },
+    "background_style": {
+      "type": "enumeration",
+      "enum": ["limestone", "dust-purple", "default"],
+      "default": "limestone",
+      "required": true
+    },
+    "alignment": {
+      "type": "enumeration",
+      "enum": ["center", "left"],
+      "default": "center",
+      "required": true
+    }
+  }
+}

@@ -81,6 +81,74 @@
       "type": "component",
       "component": "shared.vanto-credibility",
       "repeatable": false
+    },
+    "gtm_container_id_default": {
+      "type": "string",
+      "description": "Default GTM container for the consolidated domain (e.g. 'GTM-N3B88X' from .com today)."
+    },
+    "gtm_container_id_per_locale": {
+      "type": "json",
+      "description": "Optional per-locale GTM overrides. JSON object mapping locale → container ID (e.g. {\"de-DE\": \"GTM-ND5N9X\"}). Only used during the .de → consolidated transition."
+    },
+    "recaptcha_v2_site_key": {
+      "type": "string",
+      "description": "reCAPTCHA v2 checkbox site key (e.g. existing .com Forum uses '6LefvIYpAAAAA...')."
+    },
+    "recaptcha_v3_site_key": {
+      "type": "string",
+      "description": "reCAPTCHA v3 invisible site key (e.g. existing .com /contactus uses '6LeO7ZUUAAAAA...')."
+    },
+    "recaptcha_v3_secret_key": {
+      "type": "string",
+      "private": true,
+      "description": "Server-side reCAPTCHA v3 secret. Stored encrypted via Strapi private-field handling."
+    },
+    "consent_vendor": {
+      "type": "enumeration",
+      "enum": ["none", "cookiebot", "usercentrics", "in-house"],
+      "default": "none",
+      "required": true,
+      "description": "Cookie consent banner vendor. Drives which SDK loader fires at the layout level."
+    },
+    "consent_vendor_account_id": {
+      "type": "string",
+      "description": "Cookiebot domain key OR Usercentrics settings ID OR equivalent identifier for the chosen vendor."
+    },
+    "datadog_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Drives whether Datadog RUM bootstraps on page load."
+    },
+    "datadog_client_token": {
+      "type": "string",
+      "description": "Datadog RUM client token (e.g. existing .de uses 'pub46d822d34aaf164f6cf36c216ecfb076')."
+    },
+    "datadog_application_id": {
+      "type": "string",
+      "description": "Datadog RUM application ID (e.g. existing .de uses 'e6c6061a-d4ea-4c79-9560-04cf1c93ac04')."
+    },
+    "datadog_site": {
+      "type": "enumeration",
+      "enum": ["us1.datadoghq.com", "us3.datadoghq.com", "us5.datadoghq.com", "eu1.datadoghq.com"],
+      "description": "Datadog instance region. Existing .de is us5."
+    },
+    "datadog_session_replay_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Session Replay flag. Replay recording is also consent-gated at runtime regardless of this setting."
+    },
+    "lead_default_destination": {
+      "type": "enumeration",
+      "enum": ["hubspot", "activecampaign", "webhook", "in-house"],
+      "description": "Default destination used when lead-form-config.submit_destination is set to 'default-from-global'."
+    },
+    "hubspot_portal_id": {
+      "type": "string",
+      "description": "Required when lead_default_destination is 'hubspot'."
+    },
+    "activecampaign_account_url": {
+      "type": "string",
+      "description": "Required when lead_default_destination is 'activecampaign'. Existing .com Forum uses 'landmarkworldwide.activehosted.com'."
     }
   }
 }

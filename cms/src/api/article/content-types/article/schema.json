@@ -128,6 +128,17 @@
         }
       }
     },
+    "attachments": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::resource.resource",
+      "description": "Optional related downloads (PDFs etc.). Used by research / case-study articles like the Yankelovich Study summary.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "seo": {
       "type": "component",
       "component": "shared.seo",

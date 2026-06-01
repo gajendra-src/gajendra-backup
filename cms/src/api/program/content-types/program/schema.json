@@ -53,6 +53,16 @@
         }
       }
     },
+    "is_hub": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks this Program as a hub page (e.g. Wisdom Area, Communication Programs, Training Academy). Hubs use related_programs or external link-card blocks to surface children.",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "summary": {
       "type": "text",
       "maxLength": 300,
@@ -211,7 +221,13 @@
         "blocks.rich-text",
         "blocks.schedule-widget",
         "blocks.faq-accordion",
-        "blocks.expert-opinions"
+        "blocks.expert-opinions",
+        "blocks.benefit-grid",
+        "blocks.syllabus-accordion",
+        "blocks.seminar-catalog",
+        "blocks.lead-form",
+        "blocks.feature-panel",
+        "blocks.b2b-marquee"
       ],
       "pluginOptions": {
         "i18n": {

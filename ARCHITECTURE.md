@@ -62,9 +62,9 @@ Landmark Worldwide today operates **24 regional websites across 5 CMS platforms*
 │   • All 24 locales in one admin                                      │
 │   • Structured content types: Page, Program, Coach, Testimonial...   │
 │   • Editorial block library: Hero, Pillars, ProgramGrid, Carousel... │
-│   • Per-locale role-based access — editors only see their region     │
+│   • Author EN → auto-translate → human review per locale workflow    │
 │   • Native i18n with configurable fallback chains                    │
-│   • Draft / Publish workflow with preview                            │
+│   • Per-locale draft / publish, scoped reviewer roles                │
 └─────────────┬───────────────────────────────────────┬───────────────┘
               │                                         │
               ▼                                         ▼
@@ -89,9 +89,9 @@ Landmark Worldwide today operates **24 regional websites across 5 CMS platforms*
 |---|---|
 | **24 sites → 1 system** | Single instance, 24 locales as i18n variants |
 | **Brand consistency** | Editors compose from a 16-block catalogue. No freeform HTML. |
-| **Translation as a workflow** | Native i18n plugin. Per-entry locale variants. Configurable fallback. |
+| **Translation as a workflow** | Native i18n plugin + per-entry locale variants + machine translation (DeepL / OpenAI / Google) wired into the admin. Author EN, auto-translate to all locales as drafts, translation team reviews and publishes. Mirrors how Landmark already operates. |
 | **No vendor lock-in** | MIT licensed. Self-hostable. Postgres for production. |
-| **Editorial RBAC per region** | Locale-scoped roles. Regional editors see only their locale. |
+| **Flexible RBAC** | Roles can be scoped by locale, by content type, or both. Default set: Global Editor (EN authoring), Translation Reviewer (one or more locales), Legal Reviewer (regional, legal-only). Regional Editor role is available as an optional add-on for countries that justify a dedicated editorial seat. |
 | **Future integrations** | API-first. REST + GraphQL out of the box. |
 
 ### Next.js 15 — the frontend
@@ -120,7 +120,7 @@ The architecture is **locale-agnostic** — adding a locale is a 3-step operatio
 
 1. Add the locale code in Strapi's i18n settings (one click in admin)
 2. Add the locale to the frontend's `LOCALES` array in `web/lib/locales.ts`
-3. Translate the content (regional editor workflow, not engineering work)
+3. Trigger auto-translation from the EN source; translation team reviews and publishes per locale (the existing Landmark workflow — no new editorial team required for most markets)
 
 No CMS deployment per region. No new vendor relationship per region. No new codebase per region.
 
@@ -148,12 +148,12 @@ ISR means step 3 hits the cache for repeat visitors. Step 4-6 only run on the fi
 
 | Phase | Sites | Source CMS | Why this order | Duration |
 |---|---|---|---|---|
-| **1** | 6 | WP + IMWeb | Lowest complexity. Validates the model against real Landmark content before committing to harder migrations. | ~3 months |
-| **2** | 7 | Kentico | Structured content export via Kentico REST Delivery API. Includes the primary US and UK flagships. | ~3 months |
-| **3** | 8 | Sitecore | Highest complexity — replaces CDP / EXM / personalisation with Segment + GrowthBook + dedicated ESP. Long parallel-run per locale. | ~6 months |
-| **4** | 3 | (TLS broken) | Net-new builds once TLS is resolved. | ~1-2 months |
+| **1** | 6 | WP + IMWeb | Lowest complexity. Validates the model against real Landmark content before committing to harder migrations. | Need to estimate |
+| **2** | 7 | Kentico | Structured content export via Kentico REST Delivery API. Includes the primary US and UK flagships. | Need to estimate |
+| **3** | 8 | Sitecore | Highest complexity — replaces CDP / EXM / personalisation with Segment + GrowthBook + dedicated ESP. Long parallel-run per locale. | Need to estimate |
+| **4** | 3 | (TLS broken) | Net-new builds once TLS is resolved. | Need to estimate |
 
-**Every phase ends with a parallel-run window per locale** — the new Strapi-powered site runs alongside the existing CMS, content is validated, regional editorial teams are trained, then DNS is cut over. **No big-bang cutover. Each region ships independently.**
+**Every phase ends with a parallel-run window per locale** — the new Strapi-powered site runs alongside the existing CMS, content is validated, the translation team is trained on the review workflow, and where a market wants a dedicated regional editor that role is provisioned. Then DNS is cut over. **No big-bang cutover. Each region ships independently.**
 
 ---
 
@@ -176,14 +176,16 @@ ISR means step 3 hits the cache for repeat visitors. Step 4-6 only run on the fi
 - Sitecore licences × 8 sites
 - WordPress hosting × 5 sites + Elementor Pro × 5
 - IMWeb subscription × 1
-- Five different editorial teams operating five different workflows
+- Five different editorial / publishing workflows, one per CMS
+- A translation team that swaps between platforms depending on which site is being updated
 - Per-CMS specialist contractors when things break
 
 **Future cost structure:**
 - Strapi: $0 licence (MIT). Hosting on a single Postgres + Docker instance.
 - Next.js: $0 licence (MIT). Hosting on Vercel or Cloudflare Pages.
 - GrowthBook: $0 licence (open source) if self-hosted.
-- One editorial team trained on one tool.
+- Global editorial team and the existing translation team trained on one tool, one review workflow.
 - One engineering team supporting one stack.
+- Machine translation costs are a small line item (≪ a single CMS licence) and are offset by the time the translation team saves vs starting from scratch.
 
 **The migration is the investment. The architecture is the saving.**

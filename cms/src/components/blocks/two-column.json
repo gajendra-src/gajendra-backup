@@ -21,7 +21,6 @@
     },
     "heading": {
       "type": "string",
-      "required": true,
       "maxLength": 120
     },
     "body": {

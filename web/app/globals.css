@@ -31,10 +31,10 @@
   --color-brand-muted:       #757171;
   --color-brand-coral:       #F06449;
 
-  /* Typography — Landmark uses Objektiv MK3 (Adobe Typekit); we use Inter
-     as the closest free fallback (which Landmark also loads as fallback) */
-  --font-sans:  'Inter', -apple-system, system-ui, sans-serif;
-  --font-display: 'Inter', -apple-system, system-ui, sans-serif;
+  /* Typography — Landmark uses Objektiv MK3 (Adobe Typekit). Kit is loaded
+     in app/layout.tsx. System fonts are the final fallback if the kit fails. */
+  --font-sans:    'objektiv-mk3', 'Inter', -apple-system, system-ui, sans-serif;
+  --font-display: 'objektiv-mk3', 'Inter', -apple-system, system-ui, sans-serif;
 
   /* Spacing extensions */
   --spacing-section: 5rem;
@@ -53,8 +53,15 @@ body {
   background: #FFFFFF;
   color: var(--color-brand-ink);
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Paragraphs and rich-text body inherit the 16px body size. Specific
+   small/large variants opt in via Tailwind utilities (text-sm, text-lg). */
+p {
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 /* All headings: sans-serif, bold, peacock — Landmark style */

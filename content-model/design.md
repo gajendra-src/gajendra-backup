@@ -13,7 +13,7 @@ This document defines the content architecture for Landmark Worldwide's consolid
 These principles resolve trade-offs throughout the design and should be the tiebreakers for any future schema change.
 
 1. **Program is the core entity, not the page.** The estate is built around offerings (Forum, Advanced Course, Communication, Leadership, Coaching). The model treats Program as a first-class type with structured fields; pages are composed around programs, not the other way around.
-2. **Translation over variation.** Live inspection confirmed all six sampled regional sites run substantially identical information architecture, with content translated rather than restructured. The model assumes content shape is shared across locales and only the words change. Regional divergence is handled by leaving locale fields empty (with fallback) or by per-locale entries on a small number of locale-aware collections (Center, Article).
+2. **Translation over variation.** Live inspection confirmed all six sampled regional sites run substantially identical information architecture, with content translated rather than restructured. The model assumes content shape is shared across locales and only the words change. Most content flows through a machine-translation-then-human-review pass per locale (matching Landmark's existing translation team operation). Regional divergence is handled by leaving locale fields empty (with fallback) or by per-locale entries on a small number of locale-aware collections (Center, Article).
 3. **Editors compose, they don't build.** Editors place blocks from a defined catalog into a page's dynamic zone. They never assemble freeform HTML or arrange a CSS grid. This is the explicit Elementor replacement strategy from the feasibility doc and the principal lever for brand consistency at scale.
 4. **External systems stay external.** The EC scheduling system is the system of record for course schedules and enrollment. Strapi stores the *content* about programs (description, outcomes, logistics text) and references EC for live schedule data via API at render time. The same boundary applies to LandmarkConnect (community), Wistia (video hosting), and any future ESP/CDP.
 5. **Global brand constants live in one place.** The 94% statistic, the 3.5M graduates figure, brand colours, and other constants used identically across all locales live in a single `global-settings` single type, not duplicated into each locale's page content. Editors can't accidentally desync them.
@@ -194,7 +194,7 @@ The deliberate exception to i18n. One global instance for the whole platform.
 - `algolia_app_id`, `algolia_search_key` (string)
 - `vanto_group` (component, `shared.vanto-credibility`) — Vanto Group credibility signal (Forbes 2025, etc.)
 
-**Rationale:** These are brand constants. The 94% statistic appeared identically across all six inspected sites. Storing it once removes the risk of a regional editor accidentally desyncing it.
+**Rationale:** These are brand constants. The 94% statistic appeared identically across all six inspected sites. Storing it once removes the risk of any contributor (reviewer, regional editor, machine translator) accidentally desyncing it.
 
 #### `site-navigation` (Single Type, localized)
 
@@ -233,14 +233,27 @@ site-navigation ──> page / program (polymorphic-like via shared.link compone
 
 ## 5. Editorial Workflow
 
-- **Draft & Publish** is enabled on every collection except `global-settings` (which has no draft state — changes are immediate, and treated as platform config not editorial content).
-- **Roles** (Strapi RBAC):
-  - `Super Admin` — NOI + Landmark global ops
-  - `Content Manager (Global)` — Landmark global editorial team (all locales, all types)
-  - `Content Manager (Regional)` — per-locale editor (scoped to their locale via Strapi's i18n permissions)
-  - `Legal Reviewer (Regional)` — read-write only on `legal-content` for their locale
-  - `Translator (Regional)` — read all, write only locale fields on existing entries
-- **Preview** is wired via Strapi's Preview plugin pointing at the Next.js preview route, with draft mode toggleable per content type.
+The workflow is built around the way Landmark already produces content: a global editorial team authors English, the existing translation team (mixed staff + contractors) reviews translations per locale, and legal review runs as a separate gated track per market. The platform does not assume a dedicated regional editor exists in every market; it makes that role optional and addable per country.
+
+**Default content flow:**
+1. Global editor authors the EN entry in Strapi (Content Manager → entry, locale = `en`).
+2. Editor triggers **Translate from English → locales** action. Machine translation (DeepL / OpenAI / Google — pluggable per content type) populates the localized fields on every other locale variant as drafts with status `mt-draft`.
+3. Translation reviewers (scoped to one or more locales) see the new `mt-draft` entries in their queue, review against the EN source, edit as needed, mark `reviewed`, and publish.
+4. ISR re-renders the affected pages within ~60 seconds.
+
+**When the EN source changes after locale variants exist**, the affected locale entries auto-flag as `stale` so reviewers can decide whether to re-translate, manually patch, or accept-as-is. The diff against the EN source is surfaced in the admin.
+
+**Roles** (Strapi RBAC):
+- `Super Admin` — NOI + Landmark global ops
+- `Global Editor` — authors and publishes EN source content across all types; triggers auto-translation
+- `Translation Reviewer (per locale)` — read all, write + publish only on localized fields of their assigned locales; cannot create new content. Multiple reviewers per locale supported.
+- `Legal Reviewer (per locale)` — read-write + publish only on `legal-content` for their locale
+- `Regional Editor (optional, per country)` — full edit + publish on their locale, including the ability to author independently of EN source. Provisioned only for markets that justify a dedicated editorial seat.
+- `Read-only Reviewer` — view + comment; stakeholder review and brand QA
+
+**Draft & Publish** is enabled on every collection except `global-settings` (which has no draft state — changes are immediate, treated as platform config not editorial content). Strapi v5's per-locale draft & publish underpins the review workflow — each locale variant has its own draft/published lifecycle independent of EN.
+
+**Preview** is wired via Strapi's Preview plugin pointing at the Next.js preview route, with draft mode toggleable per content type. Reviewers can preview the translated draft against the live EN page side-by-side before publishing.
 
 ---
 

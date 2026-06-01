@@ -66,7 +66,7 @@ The hosted demo doesn't include GrowthBook in production — the variant switche
 
 Scroll the page slowly:
 - **Hero** — "Notice the headline, the imagery, the CTAs. Standard hero block. Designed once, used everywhere."
-- **94% stat** — "This number is in one place. Every locale, every page that uses this block, pulls from the same source. There's no way for a regional editor to accidentally desync the global brand statistic."
+- **94% stat** — "This number is in one place. Every locale, every page that uses this block, pulls from the same source. No translator, no regional contributor, no machine translation pass can accidentally desync the global brand statistic."
 - **Why Landmark / 3 pillars** — "The standard 3-pillar block. Editors choose this block from a defined library — they don't compose CSS layouts."
 - **Programs grid** — "Each of these cards is a link to the program detail page — let me click into one."
 
@@ -96,7 +96,7 @@ Click language switcher again. Select **Brasil 🇧🇷**. Page reloads in Portu
 
 Click again. Select **日本 🇯🇵**. Page reloads in Japanese — including the testimonial quotes, the value-pillar descriptions, the program names.
 
-> "In your current world, this is five separate CMSes, five separate teams, five separate publishing pipelines. Here it's one entry per locale on one content type. A regional editor logs in, sees only their locale, translates the entry — done."
+> "In your current world, this is five separate CMSes, five separate teams, five separate publishing pipelines. Here it's one entry per locale on one content type. The global editor authors English, the platform auto-translates into every locale as a draft, and your translation team reviews and publishes per locale — same workflow they already run today, just instrumented."
 
 Switch back to **United States 🇺🇸** to continue.
 
@@ -124,13 +124,13 @@ Then switch to **Deutschland 🇩🇪** with the A/B panel still showing. Click 
 *Open https://cms-production-040e.up.railway.app/admin in a new tab. Log in with the demo credentials.*
 
 **Talking points:**
-> "This is what a Landmark editor sees. Let me walk through it the way a regional editor would."
+> "This is what a Landmark contributor sees. The platform supports three real workflows you already run today: a global editor authors English, machine translation populates locale drafts, and your translation team reviews per locale. Let me walk through each."
 
 In the left sidebar, click **Content Manager → Page**.
 - Show the list — there's one Homepage entry, but with the locale switcher in the top-right of the entry editor, you can see all 5 locale variants.
 
 Click the homepage entry. Top-right, switch the locale dropdown to **Deutsch**.
-- "Editor for German marketing now sees the German version. They translate fields they need to translate. They never see the English admin shell looking weird, they never accidentally edit the wrong locale."
+- "A translation reviewer (staff or contractor — doesn't matter) opens the German variant. They see the machine-translated draft against the English source. Their job is the last 15% — tone, brand voice, regional idioms. When they publish, the German site updates. They cannot touch the English source, they cannot create new pages, they cannot desync the structure. The role is scoped to exactly the work."
 
 In the entry editor, scroll down to **Blocks** (the dynamic zone).
 - "These are the blocks composing the homepage. Editor can add a new Block from the catalogue, drag to reorder, or remove. They can't write freeform HTML. The 16-block library is the universe of what they can do — brand consistency is enforced by the schema, not by hope."
@@ -138,7 +138,7 @@ In the entry editor, scroll down to **Blocks** (the dynamic zone).
 (Optional: edit the German hero headline subtly — change a word — click Save → Publish → refresh the live site at https://web-production-c1fe3.up.railway.app/de-DE. Show the change is live.)
 
 Navigate to **Content Manager → Program → The Landmark Forum**.
-- "Structured program type. Title, slug, summary, description, outcomes, video, lead form config. The same shape across all locales — editors don't recreate the structure per region, they translate the content."
+- "Structured program type. Title, slug, summary, description, outcomes, video, lead form config. The same shape across all locales — nobody recreates the structure per region; the translation pass only changes the words."
 
 Navigate to **Content Manager → Global Settings** (single type).
 - "The 94% statistic, the 3.5M graduates, the brand colours, the Wistia account ID — one source of truth. Not localized. Editors *can't* desync it."
@@ -155,7 +155,7 @@ Walk through the stack diagram (in ARCHITECTURE.md):
 **The migration story:**
 > "Phase 1: We migrate the WordPress and IMWeb sites first — lowest risk. Six sites, validates our content model against real Landmark content. Three months."
 
-> "Phase 2: Kentico — your seven sites including the US and UK flagships. Structured content export, regional editor onboarding, parallel running per region before DNS cutover. Three months."
+> "Phase 2: Kentico — your seven sites including the US and UK flagships. Structured content export, translation team onboarded to the review workflow, parallel running per region before DNS cutover. Three months."
 
 > "Phase 3: Sitecore — eight sites, highest complexity because of the CDP and personalization integrations. Six months with a long parallel-run window per locale."
 

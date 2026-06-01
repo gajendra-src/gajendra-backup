@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_shared_b2b_cards",
+  "info": {
+    "displayName": "B2B Card",
+    "icon": "briefcase",
+    "description": "One card inside the B2B Marquee block (e.g. 'Landmark Public & In-House Programs' or 'Vanto Group Services')."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "body": {
+      "type": "blocks",
+      "required": true
+    },
+    "cta": {
+      "type": "component",
+      "component": "shared.cta-button",
+      "repeatable": false
+    },
+    "badge_text": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Optional diagonal corner badge text (e.g. 'Forbes 2025*')."
+    },
+    "badge_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "description": "Optional badge logo image (e.g. Forbes mark)."
+    }
+  }
+}

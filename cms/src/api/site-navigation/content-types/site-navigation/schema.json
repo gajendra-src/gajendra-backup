@@ -63,6 +63,13 @@
         "i18n": { "localized": true }
       }
     },
+    "also_of_interest": {
+      "type": "json",
+      "description": "Optional repeatable list of {label, href} entries shown in the footer's 'Also of Interest' section.",
+      "pluginOptions": {
+        "i18n": { "localized": true }
+      }
+    },
     "copyright_text": {
       "type": "string",
       "pluginOptions": {

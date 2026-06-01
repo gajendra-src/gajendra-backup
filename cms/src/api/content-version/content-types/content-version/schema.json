@@ -1,0 +1,69 @@
+{
+  "kind": "collectionType",
+  "collectionName": "content_versions",
+  "info": {
+    "singularName": "content-version",
+    "pluralName": "content-versions",
+    "displayName": "Content Version",
+    "description": "Snapshot of a content entry at a point in time. Written by the global version-history lifecycle hook on every create/update/delete. Used by the admin Content History panel and the restore endpoint."
+  },
+  "options": {
+    "draftAndPublish": false,
+    "comment": "Internal only. Not localized — entity_locale carries the source entry's locale."
+  },
+  "attributes": {
+    "entity_uid": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120,
+      "description": "Strapi content type uid (e.g. 'api::page.page')."
+    },
+    "entity_document_id": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120,
+      "description": "Strapi document id of the source entry."
+    },
+    "entity_locale": {
+      "type": "string",
+      "maxLength": 12,
+      "description": "Locale of the source entry, if i18n'd."
+    },
+    "entity_status": {
+      "type": "enumeration",
+      "enum": ["draft", "published"],
+      "default": "draft",
+      "required": true,
+      "description": "Whether the snapshot was taken while the entry was in its draft or published state."
+    },
+    "operation": {
+      "type": "enumeration",
+      "enum": ["create", "update", "publish", "unpublish", "delete"],
+      "required": true,
+      "description": "What action produced this snapshot."
+    },
+    "snapshot": {
+      "type": "json",
+      "required": true,
+      "description": "Full serialized state of the entry at this version."
+    },
+    "changed_by_id": {
+      "type": "integer",
+      "description": "Admin user id who triggered the change. Null when written by a lifecycle hook outside a request context (seed scripts, bulk ops)."
+    },
+    "changed_by_email": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Denormalised email so version history survives admin user deletion."
+    },
+    "version_label": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Optional human label (e.g. 'before holiday campaign rewrite')."
+    },
+    "promoted_to_published_at": {
+      "type": "datetime",
+      "description": "If this draft snapshot was later published as-is, when. Powers the draft-vs-published lineage view."
+    }
+  }
+}
